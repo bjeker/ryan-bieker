@@ -1,369 +1,1026 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Ryan Bieker - Software Engineer and Game Developer</title>
-    <link rel="canonical" href="https://ryanbieker.com" />
     <meta
       name="description"
-      content="Building software and developing games in C++, C#, Unreal Engine 5.
-    Web development using JavaScript with testing in Java"
+      content="Ryan Bieker is a full-stack software engineer and game developer in Austin, Texas. Work history, Dot apps, games and projects."
     />
-    <link rel="stylesheet" type="text/css" href="main.css?version=3.2" />
+    <link rel="canonical" href="https://ryanbieker.com" />
     <link rel="icon" type="image/x-icon" href="imgs/favicon.ico" />
-    <script src="jquery-3.7.1.min.js"></script>
-    <script src="animateText.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
   </head>
-  <body onload="typing()">
-    <div id="background"></div>
-    <div class="content">
-      <script src="three.r134.min.js"></script>
-      <script src="vanta.net.min.js"></script>
-      <script>
-      VANTA.NET({
-        el: "#background",
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.00,
-        minWidth: 200.00,
-        scale: 1.00,
-        scaleMobile: 1.00,
-        color: 0x1f371e,
-        backgroundColor: 0x0
-      })
-      </script>
-      <nav class="top-nav">
-        <ul>
-          <li><a href="index.html">{ Home }</a></li>
-          <li><a href="portfolio.html">{ Portfolio }</a></li>
-          <li><a href="play.html">{ Play }</a></li>
-          <li><a href="books.html">{ Books }</a></li>
-        </ul>
-      </nav>
-      <div id="home-section" class="introduction">
-        <h1
-          class="typeText"
-          id="typingName"
-          style="border-bottom: none; margin-top: 4em"
-        >
-          <span style="color: #39cf37">> </span>
-        </h1>
-        <h2>
-          I'm a <span style="color: #39cf37">Software Engineer</span> building
-          applications and developing games.
-        </h2>
-        <hr />
+  <body>
+    <!-- Navigation -->
+    <nav aria-label="Tabs">
+      <div class="wrap">
+        <a href="#home">Home</a><a href="#work">Work</a><a href="#dot">Dot</a
+        ><a href="#portfolio">Portfolio</a><a href="#play">Play</a><a href="#books">Books</a>
       </div>
-      <div class="introduction">
-        <h1><span style="color: #39cf37">> /About</span></h1>
-        <p class="bio">
-          Software Engineer specializing in backend development and test automation using Java, Spring Boot, TypeScript, and Angular. Experienced in building and shipping Unreal Engine 5 games in C++. Passionate about delivering high-quality software through shift-left testing, CI/CD integration, and full-stack development.
+    </nav>
+
+    <!-- Header -->
+    <header class="hero wrap">
+      <div class="loc">
+        <span
+          ><img class="icon" src="imgs/icons/pin.svg" width="5" height="7" alt="" />Based in Austin,
+          Texas</span
+        ><time id="clock"></time>
+      </div>
+      <h1 id="name">Ryan Bieker</h1>
+      <canvas id="sign" role="img" aria-label="Ryan Bieker"></canvas>
+      <div data-v="home">
+        <p>
+          I’m a full-stack software engineer and game developer. I build web apps with Java, Spring
+          Boot and Angular, and games with C++ and Unreal Engine 5.
         </p>
-      </div>
-      <div class="languages-carousel">
-        <div class="languages">
-          <a href="https://www.oracle.com/java/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-plain.svg"
-              height="64"
-              width="64"
-              alt="java image"
-            />
-          </a>
-          <a
-            href="https://www.selenium.dev/"
-            target="_blank"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg"
-              height="64"
-              width="64"
-              alt="selenium image"
-            />
-          </a>
-          <a href="https://spring.io/projects/spring-boot" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
-              height="64"
-              width="64"
-              alt="spring image"
-            />
-          </a>
-          <a href="https://nodejs.org/en" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg"
-              height="64"
-              width="64"
-              alt="javascript image"
-            />
-          </a>
-          <a href="https://www.typescriptlang.org/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-plain.svg"
-              height="64"
-              width="64"
-              alt="typescript image"
-            />
-          </a>
-          <a
-            href="https://developer.mozilla.org/en-US/docs/Web/HTML"
-            target="_blank"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain.svg"
-              height="64"
-              width="64"
-              alt="html5 image"
-            />
-          </a>
-          <a
-            href="https://developer.mozilla.org/en-US/docs/Web/CSS"
-            target="_blank"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-plain.svg"
-              height="64"
-              width="64"
-              alt="css3 image"
-            />
-          </a>
-          <a href="https://en.cppreference.com/w/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-plain.svg"
-              height="64"
-              width="64"
-              alt="cplusplus image"
-            />
-          </a>
-          <a href="https://www.unrealengine.com/en-US" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unrealengine/unrealengine-original.svg"
-              style="
-                background-color: white;
-                filter: invert(1);
-                border-radius: 25%;
-                opacity: 75%;
-              "
-              height="64"
-              width="64"
-              alt="unreal engine image"
-            />
-          </a>
-          <a href="https://www.blender.org/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg"
-              height="64"
-              width="64"
-              alt="blender image"
-            />
-          </a>
-          <a href="https://git-scm.com/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-              height="64"
-              width="64"
-              alt="git image"
-            />
-          </a>
-        </div>
-        <div aria-hidden class="languages">
-          <a href="https://www.oracle.com/java/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-plain.svg"
-              height="64"
-              width="64"
-              alt="java image"
-            />
-          </a>
-          <a
-            href="https://www.selenium.dev/"
-            target="_blank"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/selenium/selenium-original.svg"
-              height="64"
-              width="64"
-              alt="selenium image"
-            />
-          </a>
-          <a href="https://spring.io/projects/spring-boot" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
-              height="64"
-              width="64"
-              alt="spring image"
-            />
-          </a>
-          <a href="https://nodejs.org/en" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-plain.svg"
-              height="64"
-              width="64"
-              alt="javascript image"
-            />
-          </a>
-          <a href="https://www.typescriptlang.org/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-plain.svg"
-              height="64"
-              width="64"
-              alt="typescript image"
-            />
-          </a>
-          <a
-            href="https://developer.mozilla.org/en-US/docs/Web/HTML"
-            target="_blank"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-plain.svg"
-              height="64"
-              width="64"
-              alt="html5 image"
-            />
-          </a>
-          <a
-            href="https://developer.mozilla.org/en-US/docs/Web/CSS"
-            target="_blank"
-          >
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-plain.svg"
-              height="64"
-              width="64"
-              alt="css3 image"
-            />
-          </a>
-          <a href="https://en.cppreference.com/w/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-plain.svg"
-              height="64"
-              width="64"
-              alt="cplusplus image"
-            />
-          </a>
-          <a href="https://www.unrealengine.com/en-US" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/unrealengine/unrealengine-original.svg"
-              style="
-                background-color: white;
-                filter: invert(1);
-                border-radius: 25%;
-                opacity: 75%;
-              "
-              height="64"
-              width="64"
-              alt="unreal engine image"
-            />
-          </a>
-          <a href="https://www.blender.org/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/blender/blender-original.svg"
-              height="64"
-              width="64"
-              alt="blender image"
-            />
-          </a>
-          <a href="https://git-scm.com/" target="_blank">
-            <img
-              src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-              height="64"
-              width="64"
-              alt="git image"
-            />
-          </a>
-        </div>
-      </div>
-      <hr />
-      <div id="work-section" class="introduction">
-        <div class="project-text">
-          <h1 class="portfolio" style="color: #39cf37">> /Work</h1>
-        </div>
-        <div class="projects">
-          <div class="project-text">
-            <h1>Charles Schwab</h1>
-            <span> Associate Software Development & Engineering </span>
-            <br />
-            <p>Java</p>
-            <p>Spring Boot</p>
-            <p>JUnit</p>
-            <p>Selenium</p>
-            <p>Agile</p>
-            <p>Jira</p>
-            <p>Git</p>
-            <p>MongoDB</p>
-            <p>GitHub Actions</p>
+        <div class="spot" data-v="home">
+          <h2>Meet Dot</h2>
+          <p>Everyday apps I built because the ones I used didn't have what I needed.</p>
+          <div class="screens">
+            <a href="#dot"><img src="shots/cast1.jpg" alt="" width="585" height="1170" />Dotcast</a>
+            <a href="#dot"
+              ><img src="shots/budget1.jpg" alt="" width="585" height="1170" />Dotbudget</a
+            >
+            <a href="#dot"><img src="shots/pad1.jpg" alt="" width="585" height="1170" />Dotpad</a>
           </div>
-          <a class="project-img" href="https://www.schwab.com/" target="_blank">
-            <img src="imgs\schwab.png" alt="Charles Schwab image" />
-          </a>
+          <a class="btn main wide-link" href="#dot">Explore Dot</a>
         </div>
-        <div class="projects">
-          <div class="project-text">
-            <h1>Scala</h1>
-            <span> Software Engineer </span>
-            <br />
-            <p>JavaScript</p>
-            <p>Figma</p>
-            <p>Miro</p>
-            <p>Git</p>
-            <p>GitHub</p>
+        <div class="btns" data-v="home">
+          <a class="btn" href="#work">See my experience</a
+          ><a class="btn" href="resume/Bieker_Ryan_Resume.pdf" target="_blank" rel="noopener"
+            >Open résumé</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="wrap">
+      <div class="hm" data-v="home">
+        <h3>Featured game</h3>
+        <article class="feat">
+          <video
+            src="media/y2k_pan.mp4"
+            poster="media/y2k_pan.jpg"
+            width="606"
+            height="450"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-label="Y2K Infinite gameplay"
+          ></video>
+          <div>
+            <h4>Y2K Infinite</h4>
+            <p>
+              A first-person game set in a liminal space, built with Unreal Engine 5, C++ and
+              Blueprints.
+            </p>
+            <a
+              class="btn main wide-link"
+              href="https://bjeker.itch.io/y2k-infinite"
+              target="_blank"
+              rel="noopener"
+              >Play on itch.io</a
+            >
           </div>
-          <a class="project-img">
-            <img src="imgs\scala.png" alt="Scala image" />
-          </a>
-        </div>
-        <div class="projects">
-          <div class="project-text">
-            <h1>Curacao</h1>
-            <span> Website Optimization Intern </span>
-            <br />
-            <p>JavaScript</p>
-            <p>User Testing</p>
-            <p>SEO</p>
-            <p>Documentation</p>
+        </article>
+      </div>
+      <div class="hm" data-v="home">
+        <h3>Game highlights</h3>
+        <ul class="stats">
+          <li><b>17K+</b>impressions, and trending on itch.io</li>
+          <li><b>15+</b>playtesters</li>
+          <li><b>6+</b>levels designed and tested</li>
+          <li><b>0</b>critical bugs at ship</li>
+        </ul>
+      </div>
+      <div class="hm" data-v="home">
+        <h3>Now</h3>
+        <p class="when2">December 2026</p>
+        <ul class="now">
+          <li>Building full-stack applications with Java, Spring Boot and Angular.</li>
+          <li>Deploying them through CI/CD pipelines.</li>
+          <li>Shipping my own Dot apps for everyday use.</li>
+          <li>Developing my next game ideas and playing with Godot.</li>
+        </ul>
+      </div>
+
+      <!-- About -->
+      <section id="about" data-v="home">
+        <h2>About</h2>
+        <div class="about">
+          <div>
+            <p>
+              I’m a full-stack software engineer at Charles Schwab, where I work on financial
+              applications with Java, Spring Boot and Angular. I care about testing early, solid
+              CI/CD and software that’s easy to use.
+            </p>
+            <p>
+              Outside of work I take part in game development jams, make games and build the Dot
+              apps.
+            </p>
+            <p>
+              In my free time I fence, as an alumnus of the Texas State fencing club, compete in
+              esports tournaments and travel. I’m also working through my reading backlog of books.
+            </p>
           </div>
-          <a class="project-img" href="https://icuracao.com/" target="_blank">
-            <img src="imgs\curacao.png" alt="Curacao image" />
-          </a>
+          <div class="care">
+            <h3>Stack</h3>
+            <dl>
+              <dt>Languages</dt>
+              <dd>Java, C++, C#, JavaScript, TypeScript, HTML5, CSS3</dd>
+              <dt>Frameworks and testing</dt>
+              <dd>Spring Boot, Angular, Selenium, JUnit</dd>
+              <dt>Data</dt>
+              <dd>MongoDB, NoSQL</dd>
+              <dt>Games</dt>
+              <dd>Unreal Engine 5, Blender</dd>
+              <dt>Tools</dt>
+              <dd>IntelliJ IDEA, Bruno, Git</dd>
+            </dl>
+          </div>
         </div>
-      </div>
-      <hr />
-      <div id="contact-section" class="introduction">
-        <h1 style="color: #39cf37">> /Contact</h1>
-        <div class="contact">
-          <a target="_blank" href="https://www.linkedin.com/in/ryan-bieker/">
+      </section>
+      <div class="hm" data-v="home">
+        <h3>Off the clock</h3>
+        <div class="wall">
+          <button type="button">
             <img
-              src="imgs\linkedin_48.png"
-              height="48"
-              width="48"
-              alt="linkedin image"
+              src="media/wall/tetons.jpg"
+              width="675"
+              height="900"
+              loading="lazy"
+              alt="A creek below snowy mountain peaks"
             />
-          </a>
-          <a target="_blank" href="https://github.com/bjeker">
+          </button>
+          <button type="button">
             <img
-              src="imgs\github_64.png"
-              height="48"
-              width="48"
-              alt="github image"
+              src="media/wall/houston.jpg"
+              width="900"
+              height="714"
+              loading="lazy"
+              alt="Downtown towers and a street mural at night"
             />
-          </a>
-          <a target="_blank" href="resume\Bieker_Ryan_Resume.pdf">
+          </button>
+          <button type="button">
             <img
-              src="imgs\resume.png"
-              height="48"
-              width="36"
-              alt="resume image"
+              src="media/wall/halo.jpg"
+              width="675"
+              height="900"
+              loading="lazy"
+              alt="Halo on a CRT television with an original Xbox"
             />
-          </a>
-          <a href="mailto:rbieker@proton.me">
-            <img src="imgs\mail.png" height="48" width="48" alt="email image" />
-          </a>
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/fountain.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="A fountain on a university campus"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/cassette.jpg"
+              width="627"
+              height="900"
+              loading="lazy"
+              alt="A Maxell cassette and its handwritten track list"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/statue_red.jpg"
+              width="742"
+              height="900"
+              loading="lazy"
+              alt="A life-size statue of an armored warrior with a long blade"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/moss.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="A moss-covered branch in a green forest"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/fencing.jpg"
+              width="900"
+              height="581"
+              loading="lazy"
+              alt="A fencing mask and sword on the floor"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/church.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="A red brick church seen from below"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/vinyl.jpg"
+              width="785"
+              height="900"
+              loading="lazy"
+              alt="A record spinning on a turntable"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/boats.jpg"
+              width="900"
+              height="792"
+              loading="lazy"
+              alt="Houseboats reflected in calm water"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/gallery.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="Framed fantasy game art on a gallery wall"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/knight.jpg"
+              width="750"
+              height="900"
+              loading="lazy"
+              alt="A Dark Souls III knight statue"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/river.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="A clear river under a mossy bank"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/station.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="An underground light rail platform"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/city.jpg"
+              width="900"
+              height="618"
+              loading="lazy"
+              alt="A city intersection at sunset"
+            />
+          </button>
+          <button type="button">
+            <img
+              src="media/wall/market.jpg"
+              width="900"
+              height="675"
+              loading="lazy"
+              alt="Framed Pike Place Market memorabilia"
+            />
+          </button>
         </div>
-        <p></p>
+        <ul class="acts">
+          <li>Fencing</li>
+          <li class="c-rust">Travel</li>
+          <li class="c-sage">Esports</li>
+          <li>Gaming</li>
+          <li class="c-rust">Game development</li>
+        </ul>
+        <dialog class="zoom" aria-label="Enlarged photo">
+          <div class="stage"><img alt="" /></div>
+          <!-- Navigation -->
+          <nav>
+            <button type="button" data-d="-1" aria-label="Previous photo">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 5l-7 7 7 7" />
+              </svg></button
+            ><span aria-live="polite"></span
+            ><button type="button" data-d="1" aria-label="Next photo">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </nav>
+        </dialog>
       </div>
-      <div class="introduction">
-        <footer>2024 - 2026 - Ryan Bieker</footer>
-      </div>
-    </div>
+
+      <!-- Work -->
+      <section id="work" data-v="work">
+        <h2>Work</h2>
+        <ol class="time">
+          <li class="c-denim">
+            <h3>
+              <a href="https://www.schwab.com/" target="_blank" rel="noopener">Charles Schwab</a>
+            </h3>
+            <div class="role">
+              <h4>Software Engineer II</h4>
+              <p class="when">August 2026 – Present</p>
+              <p class="did">Full-stack development with Java, Spring Boot and Angular.</p>
+              <p class="with">Java, Spring Boot, Angular</p>
+            </div>
+            <div class="role">
+              <h4>Software Engineer I</h4>
+              <p class="when">June 2025 – August 2026</p>
+              <p class="did">
+                Automated API and UI testing, reaching 80% code coverage and cutting manual testing
+                by 60–70%.
+              </p>
+              <p class="with">Java, Spring Boot, Selenium, MongoDB, GitHub Actions, Jira</p>
+            </div>
+          </li>
+          <li class="c-gold">
+            <h3>Independent</h3>
+            <div class="role">
+              <h4>Game Developer</h4>
+              <p class="when">December 2024 – Present</p>
+              <p class="did">
+                Built and shipped Unreal Engine 5 games that trended on itch.io with 17,000+
+                impressions.
+              </p>
+              <p class="with">Unreal Engine 5, C++, Blueprints, level design, QA</p>
+            </div>
+          </li>
+          <li class="c-rust">
+            <h3>Scala</h3>
+            <div class="role">
+              <h4>Software Engineer</h4>
+              <p class="when">January 2024 – March 2025</p>
+              <p class="did">
+                Delivered client websites on time and made their JavaScript 25% faster.
+              </p>
+              <p class="with">JavaScript, Figma, Miro, Git, GitHub</p>
+            </div>
+          </li>
+          <li class="c-sage">
+            <h3><a href="https://icuracao.com/" target="_blank" rel="noopener">Curacao</a></h3>
+            <div class="role">
+              <h4>Website Optimization Intern</h4>
+              <p class="when">May 2021 – August 2021</p>
+              <p class="did">
+                Improved usability and raised the site’s conversion rate from 3% to 5.2%.
+              </p>
+              <p class="with">JavaScript, user testing, SEO, documentation</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Dot -->
+      <section id="dot" data-v="dot">
+        <h2>Dot</h2>
+        <h3 class="sub">How Dot started</h3>
+        <p>
+          My time goes to family and friends, traveling, game development, fencing and more. I
+          needed automation, with AI doing part of the work, to help me build the everyday apps I
+          wanted.
+        </p>
+        <p>
+          I also grew tired of daily apps leaving out budgeting features that I only ever used in a
+          custom spreadsheet. That's how the Dot apps were born.
+        </p>
+        <p>
+          They're small apps for everyday use and reference, and each one installs to your home
+          screen. Swipe through each one.
+        </p>
+        <div class="apps">
+          <article class="app">
+            <div class="id">
+              <img class="icon" src="imgs/icons/dotcast.svg" width="9" height="9" alt="" />
+              <h3>Dotcast</h3>
+            </div>
+            <div class="car">
+              <div class="track" tabindex="0" role="group" aria-label="Dotcast screenshots">
+                <figure>
+                  <img
+                    src="shots/cast1.jpg"
+                    alt="Dotcast screenshot: Current weather and flip board"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Current weather and flip board</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/cast2.jpg"
+                    alt="Dotcast screenshot: Seven-day outlook"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Seven-day outlook</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/cast3.jpg"
+                    alt="Dotcast screenshot: Space tab, tonight’s sky"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Space tab, tonight’s sky</figcaption>
+                </figure>
+              </div>
+              <div class="ctl">
+                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
+                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
+                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+            <p>
+              A calm weather app with a dot-matrix flip board. Works offline, needs no API key, and
+              has a space tab for planets, the moon, meteor showers and ISS passes.
+            </p>
+            <div class="go">
+              <a href="https://bjeker.github.io/dotcast/" target="_blank" rel="noopener"
+                >Open Dotcast</a
+              >
+            </div>
+          </article>
+          <article class="app">
+            <div class="id">
+              <img class="icon" src="imgs/icons/dotbudget.svg" width="9" height="9" alt="" />
+              <h3>Dotbudget</h3>
+            </div>
+            <div class="car">
+              <div class="track" tabindex="0" role="group" aria-label="Dotbudget screenshots">
+                <figure>
+                  <img
+                    src="shots/budget1.jpg"
+                    alt="Dotbudget screenshot: Left to spend and transactions"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Left to spend and transactions</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/budget2.jpg"
+                    alt="Dotbudget screenshot: Spending by category"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Spending by category</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/budget3.jpg"
+                    alt="Dotbudget screenshot: Spending orbit"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Spending orbit</figcaption>
+                </figure>
+              </div>
+              <div class="ctl">
+                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
+                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
+                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+            <p>
+              A budgeting app built around two-week paychecks, with a spending orbit view and
+              markdown backup.
+            </p>
+            <div class="go">
+              <a href="https://bjeker.github.io/dotbudget/" target="_blank" rel="noopener"
+                >Open Dotbudget</a
+              >
+            </div>
+          </article>
+          <article class="app">
+            <div class="id">
+              <img class="icon" src="imgs/icons/dotpad.svg" width="9" height="9" alt="" />
+              <h3>Dotpad</h3>
+            </div>
+            <div class="car">
+              <div class="track" tabindex="0" role="group" aria-label="Dotpad screenshots">
+                <figure>
+                  <img
+                    src="shots/pad1.jpg"
+                    alt="Dotpad screenshot: Tasks"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Tasks</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/pad2.jpg"
+                    alt="Dotpad screenshot: Grocery list"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Grocery list</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/pad3.jpg"
+                    alt="Dotpad screenshot: Graph view"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Graph view</figcaption>
+                </figure>
+              </div>
+              <div class="ctl">
+                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
+                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
+                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+            <p>
+              Tasks, a grocery list and linked notes with a graph view. Your data stays on your
+              device, with markdown backup.
+            </p>
+            <div class="go">
+              <a href="https://bjeker.github.io/dotpad/" target="_blank" rel="noopener"
+                >Open Dotpad</a
+              >
+            </div>
+          </article>
+        </div>
+        <h3 class="sub spaced">How each app gets built</h3>
+        <p>
+          Each app follows a software development life cycle with AI as a collaborator. I stay the
+          engineer: I make the decisions, verify the work and own the result. Tap a step.
+        </p>
+        <div class="life">
+          <ol class="steps">
+            <li>
+              <button
+                type="button"
+                data-me="I start from a real everyday problem, decide what is in scope and write down what done looks like."
+                data-ai="Asks questions, surfaces edge cases and helps draft acceptance criteria."
+              >
+                Requirements
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I choose the user flows, data model, storage and tradeoffs. The decisions are mine."
+                data-ai="Sketches options and argues their pros and cons."
+              >
+                Design and architecture
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I break the work into small tasks with clear context and limits, and set their order."
+                data-ai="Drafts the task list and flags dependencies and risks."
+              >
+                Planning
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I direct the work, write the sensitive parts and keep the codebase consistent."
+                data-ai="Writes scaffolding, features and refactors from the plan."
+              >
+                Implementation
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I decide what must be proven and test early, on real devices too."
+                data-ai="Generates unit and browser tests and helps reproduce bugs."
+              >
+                Testing
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I read every change and own what ships, including security and privacy."
+                data-ai="Gives a first-pass review and points out likely defects."
+              >
+                Code review
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I run the pipeline, check the build and make the call to ship."
+                data-ai="Drafts release notes and helps fix pipeline failures."
+              >
+                Release
+              </button>
+            </li>
+            <li>
+              <button
+                type="button"
+                data-me="I use the app daily, collect feedback and set priorities for the next round."
+                data-ai="Summarizes feedback and helps trace issues to their cause."
+              >
+                Operate and learn
+              </button>
+            </li>
+          </ol>
+          <p class="loop">
+            Feedback from the last step feeds new requirements, and the loop starts again.
+          </p>
+        </div>
+      </section>
+
+      <!-- Portfolio -->
+      <section id="portfolio" data-v="portfolio">
+        <h2>Portfolio</h2>
+        <div class="work">
+          <article class="item game c-rust">
+            <video
+              class="shot"
+              src="media/y2k_pan.mp4"
+              poster="media/y2k_pan.jpg"
+              width="606"
+              height="450"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Y2K Infinite gameplay"
+            ></video>
+            <div class="txt">
+              <h3>Y2K Infinite</h3>
+              <p>
+                A first-person interactive game set in a liminal space, built with C++ and
+                Blueprints.
+              </p>
+              <p class="with">
+                Unreal Engine 5, C++, Blender, FL Studio, Azure DevOps, Jira, level design
+              </p>
+              <a
+                class="go"
+                href="https://bjeker.itch.io/y2k-infinite"
+                target="_blank"
+                rel="noopener"
+                >Play Y2K Infinite on itch.io</a
+              >
+            </div>
+          </article>
+          <article class="item game c-denim">
+            <video
+              class="shot"
+              src="media/bleak_two.mp4"
+              poster="media/bleak_two.jpg"
+              width="480"
+              height="270"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Bleak Contact gameplay"
+            ></video>
+            <div class="txt">
+              <h3>Bleak Contact</h3>
+              <p>A first-person interactive story game, built with C++ and Blueprints.</p>
+              <p class="with">
+                Unreal Engine 5, C++, Blender, Azure DevOps, level design, whiteboxing
+              </p>
+              <a
+                class="go"
+                href="https://bjeker.itch.io/bleak-contact"
+                target="_blank"
+                rel="noopener"
+                >Play Bleak Contact on itch.io</a
+              >
+            </div>
+          </article>
+          <article class="item code c-gold">
+            <div class="shot iconbox">
+              <img
+                src="imgs/card.png"
+                alt="War Card Game icon"
+                width="300"
+                height="300"
+                loading="lazy"
+              />
+            </div>
+            <div class="txt">
+              <h3>War Card Game</h3>
+              <p>A two-player take on War with a twist, including a player-versus-AI mode.</p>
+              <p class="with">Java, Swing, JUnit, Javadocs, code reviews</p>
+              <a
+                class="go"
+                href="https://github.com/bjeker/war-card-game"
+                target="_blank"
+                rel="noopener"
+                >View War Card Game on GitHub</a
+              >
+            </div>
+          </article>
+          <article class="item code c-sage">
+            <div class="shot iconbox">
+              <img src="imgs/w.png" alt="Wordle icon" width="300" height="300" loading="lazy" />
+            </div>
+            <div class="txt">
+              <h3>Wordle</h3>
+              <p>
+                A word game inspired by Wordle, with a word dictionary, colored feedback and
+                scoring.
+              </p>
+              <p class="with">C#, .NET, scripting, game design</p>
+              <a class="go" href="https://github.com/bjeker/wordle" target="_blank" rel="noopener"
+                >View Wordle on GitHub</a
+              >
+            </div>
+          </article>
+          <article class="item code c-bone">
+            <div class="shot iconbox">
+              <img
+                src="imgs/leaf.png"
+                alt="Wall-E Impact Plugin leaf icon"
+                width="300"
+                height="300"
+                loading="lazy"
+              />
+            </div>
+            <div class="txt">
+              <h3>Wall-E Impact Plugin</h3>
+              <p>
+                Uses the Impact Framework to estimate carbon emissions of game engines such as
+                Unreal Engine 5 and Unity.
+              </p>
+              <p class="with">TypeScript, Node.js, YAML, Unity</p>
+              <a
+                class="go"
+                href="https://github.com/bjeker/wall-e-impact"
+                target="_blank"
+                rel="noopener"
+                >View the plugin on GitHub</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Play -->
+      <section id="play" data-v="play">
+        <h2>Play</h2>
+        <p>Gameplay from my Unreal Engine games and experiments.</p>
+        <div class="play">
+          <figure>
+            <video
+              src="media/y2k_pan.mp4"
+              poster="media/y2k_pan.jpg"
+              width="606"
+              height="450"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Y2K Infinite gameplay."
+            ></video>
+            <figcaption>
+              Y2K Infinite<span
+                ><a href="https://bjeker.itch.io/y2k-infinite" target="_blank" rel="noopener"
+                  >Play it on itch.io</a
+                ></span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <video
+              src="media/bleak_two.mp4"
+              poster="media/bleak_two.jpg"
+              width="480"
+              height="270"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Bleak Contact gameplay."
+            ></video>
+            <figcaption>
+              Bleak Contact<span
+                ><a href="https://bjeker.itch.io/bleak-contact" target="_blank" rel="noopener"
+                  >Play it on itch.io</a
+                ></span
+              >
+            </figcaption>
+          </figure>
+          <figure>
+            <video
+              src="media/bowling.mp4"
+              poster="media/bowling.jpg"
+              width="400"
+              height="216"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Bullet Time Bowling Test gameplay."
+            ></video>
+            <figcaption>Bullet Time Bowling Test</figcaption>
+          </figure>
+          <figure>
+            <video
+              src="media/puzzle.mp4"
+              poster="media/puzzle.jpg"
+              width="720"
+              height="406"
+              muted
+              loop
+              playsinline
+              preload="none"
+              aria-label="Puzzle Cube Grab Test gameplay."
+            ></video>
+            <figcaption>Puzzle Cube Grab Test</figcaption>
+          </figure>
+          <figure>
+            <img
+              src="media/test_one.jpg"
+              alt="Zero Gravity Wall Jumping Test in the Unreal editor"
+              width="900"
+              height="487"
+              loading="lazy"
+            />
+            <figcaption>Zero Gravity Wall Jumping Test</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Books -->
+      <section id="books" data-v="books">
+        <h2>Books</h2>
+        <p>I’m working through my reading backlog. Tap a book to pull its library card.</p>
+        <div class="case">
+          <div class="bay">
+            <div class="row">
+              <button
+                type="button"
+                class="vol c-denim"
+                aria-pressed="false"
+                data-author="Jason Gregory"
+                data-shelf="Software and games"
+              >
+                <span>Game Engine Architecture</span></button
+              ><button
+                type="button"
+                class="vol c-bone"
+                aria-pressed="false"
+                data-author="Akenine-Möller, Haines and others"
+                data-shelf="Software and games"
+              >
+                <span>Real-Time Rendering</span></button
+              ><button
+                type="button"
+                class="vol c-rust"
+                aria-pressed="false"
+                data-author="Joshua Bloch"
+                data-shelf="Software and games"
+              >
+                <span>Effective Java</span></button
+              ><button
+                type="button"
+                class="vol c-sage"
+                aria-pressed="false"
+                data-author="Sam Newman"
+                data-shelf="Software and games"
+              >
+                <span>Building Microservices</span>
+              </button>
+            </div>
+            <p class="plate"><span>Software and games</span></p>
+          </div>
+          <div class="bay">
+            <div class="row">
+              <button
+                type="button"
+                class="vol c-gold"
+                aria-pressed="false"
+                data-author="Marcus Aurelius"
+                data-shelf="Philosophy"
+              >
+                <span>Meditations</span></button
+              ><button
+                type="button"
+                class="vol c-sage"
+                aria-pressed="false"
+                data-author="Plato"
+                data-shelf="Philosophy"
+              >
+                <span>The Republic</span></button
+              ><button
+                type="button"
+                class="vol c-rust"
+                aria-pressed="false"
+                data-author="Plato"
+                data-shelf="Philosophy"
+              >
+                <span>The Last Days of Socrates</span></button
+              ><button
+                type="button"
+                class="vol c-bone"
+                aria-pressed="false"
+                data-author=""
+                data-shelf="Philosophy"
+              >
+                <span>Bushido Code of the Samurai</span>
+              </button>
+            </div>
+            <p class="plate"><span>Philosophy</span></p>
+          </div>
+          <div class="bay">
+            <div class="row">
+              <button
+                type="button"
+                class="vol c-denim"
+                aria-pressed="false"
+                data-author="Mark Z. Danielewski"
+                data-shelf="Fiction"
+              >
+                <span>House of Leaves</span></button
+              ><button
+                type="button"
+                class="vol c-gold"
+                aria-pressed="false"
+                data-author="George Orwell"
+                data-shelf="Fiction"
+              >
+                <span>Animal Farm</span>
+              </button>
+            </div>
+            <p class="plate"><span>Fiction</span></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="links">
+          <a
+            class="btn"
+            href="https://www.linkedin.com/in/ryan-bieker/"
+            target="_blank"
+            rel="noopener"
+            >LinkedIn</a
+          >
+          <a class="btn" href="https://github.com/bjeker" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn" href="resume/Bieker_Ryan_Resume.pdf" target="_blank" rel="noopener"
+            >Résumé (PDF)</a
+          >
+        </div>
+        <p>Email: <a id="mail" href="#contact">turn on JavaScript to show it</a></p>
+      </section>
+
+      <!-- Footer -->
+      <footer>2024 – 2026 Ryan Bieker</footer>
+    </main>
+
+    <script src="js/main.js"></script>
   </body>
 </html>
