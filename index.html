@@ -9,10 +9,25 @@
       content="Ryan Bieker is a full-stack software engineer and game developer in Austin, Texas. Work history, Dot apps, games and projects."
     />
     <link rel="canonical" href="https://ryanbieker.com" />
-    <link rel="icon" type="image/x-icon" href="imgs/favicon.ico" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ryanbieker.com/" />
+    <meta property="og:title" content="Ryan Bieker - Software Engineer and Game Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack software engineer and game developer in Austin, Texas."
+    />
+    <meta property="og:image" content="https://ryanbieker.com/imgs/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Ryan Bieker spelled in gold dots" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="imgs/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <a class="skip" href="#content">Skip to content</a>
+
     <!-- Navigation -->
     <nav aria-label="Tabs">
       <div class="wrap">
@@ -40,17 +55,17 @@
           <h2>Meet Dot<span class="bouncer" aria-hidden="true"></span></h2>
           <p>Everyday apps I built because the ones I used didn't have what I needed.</p>
           <div class="screens">
-            <a href="#dot" data-shots="cast" data-tag="Weather"
-              ><img src="shots/cast1.jpg" alt="" width="585" height="1170" />Dotcast</a
+            <a href="#dot-dotcast"
+              ><img src="shots/cast1.jpg" alt="" width="585" height="1170" />Dotcast<small>Weather</small></a
             >
-            <a href="#dot" data-shots="budget" data-tag="Budgeting"
-              ><img src="shots/budget1.jpg" alt="" width="585" height="1170" />Dotbudget</a
+            <a href="#dot-dotbudget"
+              ><img src="shots/budget1.jpg" alt="" width="585" height="1170" />Dotbudget<small>Budgeting</small></a
             >
-            <a href="#dot" data-shots="pad" data-tag="Tasks and notes"
-              ><img src="shots/pad1.jpg" alt="" width="585" height="1170" />Dotpad</a
+            <a href="#dot-dotpad"
+              ><img src="shots/pad1.jpg" alt="" width="585" height="1170" />Dotpad<small>Tasks and notes</small></a
             >
-            <a href="#dot" data-shots="player" data-tag="Music"
-              ><img src="shots/player1.jpg" alt="" width="585" height="1170" />Dotplayer</a
+            <a href="#dot-dotplayer"
+              ><img src="shots/player1.jpg" alt="" width="585" height="1170" />Dotplayer<small>Music</small></a
             >
           </div>
           <a class="btn main wide-link" href="#dot">Explore Dot</a>
@@ -65,7 +80,7 @@
     </header>
 
     <!-- Main content -->
-    <main class="wrap">
+    <main class="wrap" id="content" tabindex="-1">
       <div class="hm" data-v="home">
         <h3>Featured game</h3>
         <article class="feat">
@@ -99,10 +114,10 @@
       <div class="hm" data-v="home">
         <h3>Game highlights</h3>
         <ul class="stats">
-          <li><b>17K+</b>impressions, and trending on itch.io</li>
+          <li><b>2</b>games shipped on itch.io</li>
+          <li><b>17K+</b>impressions for Bleak Contact, which reached New &amp; Popular</li>
+          <li><b>5</b>gameplay systems built for Bleak Contact</li>
           <li><b>15+</b>playtesters</li>
-          <li><b>6+</b>levels designed and tested</li>
-          <li><b>0</b>critical bugs at ship</li>
         </ul>
       </div>
       <div class="hm" data-v="home">
@@ -139,15 +154,13 @@
             <h3>Stack</h3>
             <dl>
               <dt>Languages</dt>
-              <dd>Java, C++, C#, JavaScript, TypeScript, HTML5, CSS3</dd>
-              <dt>Frameworks and testing</dt>
-              <dd>Spring Boot, Angular, Selenium, JUnit</dd>
-              <dt>Data</dt>
-              <dd>MongoDB, NoSQL</dd>
-              <dt>Games</dt>
-              <dd>Unreal Engine 5, Blender</dd>
+              <dd>Java, TypeScript, JavaScript, C#, C++, HTML5, CSS3</dd>
+              <dt>Frameworks</dt>
+              <dd>Spring Boot, JUnit, Angular, Selenium</dd>
+              <dt>Concepts</dt>
+              <dd>REST APIs, Microservices</dd>
               <dt>Tools</dt>
-              <dd>IntelliJ IDEA, Bruno, Git</dd>
+              <dd>MongoDB, Git, GitHub Actions, Maven, Bruno, Talend API Tester, IntelliJ IDEA, Unreal Engine 5, Blender</dd>
             </dl>
           </div>
         </div>
@@ -309,6 +322,7 @@
             />
           </button>
         </div>
+        <button type="button" class="btn more" aria-expanded="false">Show all 17 photos</button>
         <ul class="acts">
           <li>Fencing</li>
           <li class="c-rust">Travel</li>
@@ -365,7 +379,11 @@
             <div class="role">
               <h4>Software Engineer II</h4>
               <p class="when">August 2026 – Present</p>
-              <p class="did">Full-stack development with Java, Spring Boot and Angular.</p>
+              <p class="did">
+                Full-stack development with Java, Spring Boot and Angular. Delivered a critical
+                client feature from backend to frontend, and built endpoints for other teams that
+                return better labeled data.
+              </p>
               <p class="with">Java, Spring Boot, Angular</p>
             </div>
             <div class="role">
@@ -413,6 +431,20 @@
             </div>
           </li>
         </ol>
+        <h3 class="sub spaced">Education</h3>
+        <ol class="time">
+          <li class="c-denim">
+            <h3>Texas State University</h3>
+            <div class="role">
+              <h4>B.S. Computer Science</h4>
+              <p class="when">May 2025</p>
+              <p class="did">
+                Minor in Applied Mathematics. Captain of the sabre team in the fencing club.
+              </p>
+              <p class="with">Game Developers Society, Google Developer Student Club</p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <!-- Dot -->
@@ -433,7 +465,7 @@
           screen. Swipe through each one.
         </p>
         <div class="apps">
-          <article class="app">
+          <article class="app" id="dot-dotcast">
             <div class="id">
               <img class="icon" src="imgs/icons/dotcast.svg" width="9" height="9" alt="" />
               <h3>Dotcast</h3>
@@ -488,7 +520,7 @@
               >
             </div>
           </article>
-          <article class="app">
+          <article class="app" id="dot-dotbudget">
             <div class="id">
               <img class="icon" src="imgs/icons/dotbudget.svg" width="9" height="9" alt="" />
               <h3>Dotbudget</h3>
@@ -543,7 +575,7 @@
               >
             </div>
           </article>
-          <article class="app">
+          <article class="app" id="dot-dotpad">
             <div class="id">
               <img class="icon" src="imgs/icons/dotpad.svg" width="9" height="9" alt="" />
               <h3>Dotpad</h3>
@@ -598,7 +630,7 @@
               >
             </div>
           </article>
-          <article class="app">
+          <article class="app" id="dot-dotplayer">
             <div class="id">
               <img class="icon" src="imgs/icons/dotplayer.png" width="192" height="192" alt="" />
               <h3>Dotplayer</h3>

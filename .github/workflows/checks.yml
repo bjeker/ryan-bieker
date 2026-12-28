@@ -1,0 +1,25 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Every local link and file the pages point to must exist.
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --root-dir "${{ github.workspace }}" "*.html"
+          fail: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Lighthouse
+        run: npx --yes @lhci/cli@0.15.1 autorun

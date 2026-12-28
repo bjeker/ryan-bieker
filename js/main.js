@@ -12,8 +12,7 @@
  *   8. Bookshelf (Books)
  *   9. Photo viewer (Home)
  *  10. Design notes
- *  11. Home: Dot app previews
- *  12. Tabs
+ *  11. Tabs
  */
 
 /* ---------- 1. Helpers ---------- */
@@ -76,6 +75,8 @@ const colors = {
   unlit: "#453e33",
 };
 
+const homeTitle = document.title;
+let frame = null; // the pending redraw, if there is one
 let currentTab = "home";
 let letterDots = []; // each one is { from, to, delay }
 let morphStartedAt = 0;
@@ -126,6 +127,7 @@ function setSign(animateFromPrevious) {
     delay: Math.random() * 0.35,
   }));
   morphStartedAt = performance.now();
+  requestDraw();
 }
 
 // Matches the canvas to its size on screen, clears it and returns the context.
@@ -185,14 +187,32 @@ function drawSign(now) {
   }
 }
 
+// Draws only when something changes: during a transition or as the pointer moves.
+function requestDraw() {
+  if (!frame) frame = requestAnimationFrame(animate);
+}
+
+function animate(now) {
+  frame = null;
+  drawSign(now);
+  if (!prefersReducedMotion && now - morphStartedAt < 800) requestDraw();
+}
+
 function trackPointer(event) {
   const box = sign.getBoundingClientRect();
   pointer = [event.clientX - box.left, event.clientY - box.top];
+  requestDraw();
+}
+
+function clearPointer() {
+  pointer = null;
+  requestDraw();
 }
 
 sign.addEventListener("pointermove", trackPointer);
 sign.addEventListener("pointerdown", trackPointer);
-sign.addEventListener("pointerleave", () => (pointer = null));
+sign.addEventListener("pointerleave", clearPointer);
+sign.addEventListener("pointercancel", clearPointer);
 
 /* ---------- 4. Gameplay clips ---------- */
 
@@ -442,93 +462,15 @@ studies.forEach((panel) => {
   });
 });
 
-/* ---------- 11. Home: Dot app previews ---------- */
-
-// Each tile flips through its app's screenshots: on hover or keyboard focus with a
-// mouse, and by taking turns on touch screens.
-const tiles = $$(".screens a");
-const canHover = matchMedia("(hover: hover)").matches;
-
-const previews = tiles.map((tile) => {
-  const first = tile.querySelector("img");
-  const frame = document.createElement("span");
-  frame.className = "frame";
-  first.before(frame);
-  first.classList.add("on");
-  frame.append(first);
-
-  const extras = [2, 3].map((number) => {
-    const image = first.cloneNode();
-    image.classList.remove("on");
-    image.loading = "lazy";
-    image.src = `shots/${tile.dataset.shots}${number}.jpg`;
-    frame.append(image);
-    return image;
-  });
-
-  const tag = document.createElement("small");
-  tag.textContent = tile.dataset.tag;
-  tile.append(tag);
-
-  const images = [first, ...extras];
-  let current = 0;
-  let timer = null;
-
-  function show(index) {
-    current = index;
-    images.forEach((image, i) => image.classList.toggle("on", i === index));
-  }
-
-  return {
-    start() {
-      if (prefersReducedMotion || timer) return;
-      tile.classList.add("playing");
-      show((current + 1) % images.length);
-      timer = setInterval(() => show((current + 1) % images.length), 1100);
-    },
-    stop() {
-      clearInterval(timer);
-      timer = null;
-      tile.classList.remove("playing");
-      if (current !== 0) show(0);
-    },
-  };
-});
-
-if (canHover) {
-  tiles.forEach((tile, i) => {
-    tile.addEventListener("pointerenter", () => previews[i].start());
-    tile.addEventListener("pointerleave", () => previews[i].stop());
-    tile.addEventListener("focus", () => previews[i].start());
-    tile.addEventListener("blur", () => previews[i].stop());
-  });
-} else if (!prefersReducedMotion) {
-  let turn = -1;
-  let rotation = null;
-  const nextTile = () => {
-    previews[turn]?.stop();
-    turn = (turn + 1) % previews.length;
-    previews[turn].start();
-  };
-
-  new IntersectionObserver(
-    ([entry]) => {
-      clearInterval(rotation);
-      previews.forEach((preview) => preview.stop());
-      if (!entry.isIntersecting) return;
-      nextTile();
-      rotation = setInterval(nextTile, 2400);
-    },
-    { threshold: 0.35 },
-  ).observe($(".screens"));
-}
-
-/* ---------- 12. Tabs ---------- */
+/* ---------- 11. Tabs ---------- */
 
 // Shows the section that matches the address, for example #work.
+// An address like #dot-dotpad opens the Dot tab at that app's card.
 function showTab(isFirstLoad) {
   const requested = location.hash.slice(1);
-  const next = TAB_WORDS[requested] ? requested : "home";
+  const appCard = requested.startsWith("dot-") ? document.getElementById(requested) : null;
+  const tab = appCard ? "dot" : requested;
+  const next = TAB_WORDS[tab] ? tab : "home";
   const changed = next !== currentTab;
   currentTab = next;
 
@@ -540,11 +482,28 @@ function showTab(isFirstLoad) {
     else link.removeAttribute("aria-current");
   });
 
+  const label = $(`nav a[href="#${currentTab}"]`).textContent;
+  document.title = currentTab === "home" ? homeTitle : `${label} - Ryan Bieker`;
+
   if (isFirstLoad || changed) {
     setSign(!isFirstLoad);
     scrollTo({ top: 0, behavior: "instant" });
   }
+  if (appCard) appCard.scrollIntoView({ behavior: "instant" });
 }
+
+// Moves focus past the tabs without changing which tab is open.
+$(".skip").addEventListener("click", (event) => {
+  event.preventDefault();
+  $("#content").focus();
+});
+
+// Phones start with six photos.
+$(".more").addEventListener("click", (event) => {
+  const open = $(".wall").classList.toggle("all");
+  event.target.setAttribute("aria-expanded", open);
+  event.target.textContent = open ? "Show fewer photos" : `Show all ${$$(".wall img").length} photos`;
+});
 
 document.documentElement.classList.add("tabbed");
 addEventListener("hashchange", () => {
@@ -563,8 +522,3 @@ addEventListener("resize", () => {
   lastWidth = innerWidth;
   setSign(false);
 });
-
-(function animate() {
-  drawSign(performance.now());
-  requestAnimationFrame(animate);
-})();

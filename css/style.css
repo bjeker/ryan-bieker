@@ -1370,55 +1370,16 @@ footer {
   cursor: pointer;
 }
 
-/* ========== Home: Dot app previews ========== */
+/* ========== Home: Dot app tiles ========== */
 
 .screens a {
   display: block;
-  transition: transform 0.25s;
-}
-
-.screens .frame {
-  display: block;
-  position: relative;
-  margin-bottom: 6px;
-}
-
-.screens .frame img {
-  transition:
-    opacity 0.3s,
-    border-color 0.25s;
-}
-
-.screens .frame img:not(:first-child) {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-}
-
-.screens .frame img:not(.on) {
-  opacity: 0;
 }
 
 .screens small {
   display: block;
   color: var(--fade);
   font: 500 0.8rem var(--body);
-}
-
-.screens a.playing {
-  transform: translateY(-6px);
-}
-
-.screens a.playing img {
-  border-color: var(--gold);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .screens a,
-  .screens a.playing {
-    transform: none;
-    transition: none;
-  }
 }
 
 /* ========== Home: bouncing dot beside "Meet Dot" ========== */
@@ -1445,15 +1406,16 @@ footer {
 
 /* The dot */
 .bouncer::before {
+  z-index: 1;
   background: var(--rust);
   transform-origin: 50% 100%;
   animation: dot-hop 4s infinite;
 }
 
-/* Its shadow */
+/* Its shadow, kept just under the dot */
 .bouncer::after {
   height: 0.1em;
-  bottom: -0.08em;
+  bottom: -0.1em;
   background: rgba(0, 0, 0, 0.55);
   animation: dot-shadow 4s infinite;
 }
@@ -1510,5 +1472,68 @@ footer {
   .bouncer::before,
   .bouncer::after {
     animation: none;
+  }
+}
+
+/* keeps a linked app card clear of the sticky tab bar */
+.app[id] {
+  scroll-margin-top: 72px;
+}
+
+/* ========== Skip link ========== */
+
+.skip {
+  position: absolute;
+  left: 8px;
+  top: -100px;
+  z-index: 30;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.skip:focus {
+  top: 8px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ========== Home: shorter on phones ========== */
+
+.btn.more {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .screens img {
+    aspect-ratio: 1;
+  }
+
+  .care dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 6px 14px;
+    font-size: 0.92rem;
+  }
+
+  .care dt {
+    max-width: 7em;
+    margin: 0;
+  }
+
+  /* first six photos until asked for more; needs the script, so no-script visitors see all */
+  .tabbed .wall:not(.all) button:nth-child(n + 7) {
+    display: none;
+  }
+
+  .tabbed .btn.more {
+    display: block;
+    width: 100%;
+    margin-bottom: 16px;
+    background: none;
+    cursor: pointer;
   }
 }
