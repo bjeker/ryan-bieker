@@ -1480,27 +1480,6 @@ footer {
   scroll-margin-top: 72px;
 }
 
-/* ========== Skip link ========== */
-
-.skip {
-  position: absolute;
-  left: 8px;
-  top: -100px;
-  z-index: 30;
-  padding: 10px 16px;
-  border-radius: 8px;
-  background: var(--gold);
-  color: var(--ink);
-}
-
-.skip:focus {
-  top: 8px;
-}
-
-main:focus {
-  outline: none;
-}
-
 /* ========== Home: shorter on phones ========== */
 
 .btn.more {

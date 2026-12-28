@@ -492,12 +492,6 @@ function showTab(isFirstLoad) {
   if (appCard) appCard.scrollIntoView({ behavior: "instant" });
 }
 
-// Moves focus past the tabs without changing which tab is open.
-$(".skip").addEventListener("click", (event) => {
-  event.preventDefault();
-  $("#content").focus();
-});
-
 // Phones start with six photos.
 $(".more").addEventListener("click", (event) => {
   const open = $(".wall").classList.toggle("all");
