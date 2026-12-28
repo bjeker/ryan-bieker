@@ -424,9 +424,14 @@ body .track img {
 }
 .screens {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 8px;
   margin-bottom: 16px;
+}
+@media (min-width: 700px) {
+  .screens {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 .screens a {
   text-decoration: none;
@@ -996,8 +1001,19 @@ body .track img {
 }
 .apps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
+}
+/* Four apps: two by two on wider screens. */
+@media (min-width: 700px) {
+  .apps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app .car {
+    width: 100%;
+    max-width: 300px;
+    align-self: center;
+  }
 }
 .app {
   background: #151311;
@@ -1072,7 +1088,7 @@ body .track img {
   all: unset;
   box-sizing: border-box;
   flex: 0 0 50px;
-  height: var(--h);
+  height: var(--h, 220px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1233,4 +1249,266 @@ footer {
 
 .sub.spaced {
   margin-top: 44px;
+}
+
+/* ========== Dot: design notes panels ========== */
+
+.go {
+  align-items: center;
+}
+
+.study {
+  width: min(680px, 100%);
+  max-width: 100%;
+  height: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  margin: 0 0 0 auto;
+  padding: 0 22px 48px;
+  border: 0;
+  border-left: 1px solid #4a4337;
+  background: var(--ink);
+  color: var(--bone);
+  overscroll-behavior: contain;
+}
+
+.study::backdrop {
+  background: rgba(15, 13, 11, 0.8);
+}
+
+.study-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 0 14px;
+  background: var(--ink);
+  border-bottom: 3px dotted #5a5142;
+}
+
+.study-bar h2 {
+  margin: 0;
+  color: var(--gold);
+}
+
+.study-bar button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid var(--bone);
+  border-radius: 99px;
+  background: none;
+  color: var(--bone);
+  font: 700 0.95rem var(--body);
+  cursor: pointer;
+}
+
+.study .why {
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.study h3 {
+  margin: 40px 0 14px;
+  font: 900 1.35rem/1.25 var(--dot);
+}
+
+.study ul {
+  padding: 0;
+  list-style: none;
+}
+
+.study li {
+  margin-bottom: 14px;
+  line-height: 1.6;
+}
+
+.study li b {
+  display: block;
+  color: var(--sage);
+}
+
+.decision {
+  margin-bottom: 16px;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--wash);
+}
+
+.decision h4 {
+  margin: 0;
+  color: var(--fade);
+  font: 500 0.95rem var(--body);
+}
+
+.decision p {
+  margin: 6px 0 12px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.study dl {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.study dt {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.study dd {
+  margin: 0 0 12px;
+}
+
+.btn.notes {
+  min-height: 44px;
+  background: none;
+  color: var(--bone);
+  cursor: pointer;
+}
+
+/* ========== Home: Dot app previews ========== */
+
+.screens a {
+  display: block;
+  transition: transform 0.25s;
+}
+
+.screens .frame {
+  display: block;
+  position: relative;
+  margin-bottom: 6px;
+}
+
+.screens .frame img {
+  transition:
+    opacity 0.3s,
+    border-color 0.25s;
+}
+
+.screens .frame img:not(:first-child) {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.screens .frame img:not(.on) {
+  opacity: 0;
+}
+
+.screens small {
+  display: block;
+  color: var(--fade);
+  font: 500 0.8rem var(--body);
+}
+
+.screens a.playing {
+  transform: translateY(-6px);
+}
+
+.screens a.playing img {
+  border-color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screens a,
+  .screens a.playing {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ========== Home: bouncing dot beside "Meet Dot" ========== */
+
+/* Two soft hops, then a long rest, so it catches the eye without nagging. */
+.bouncer {
+  display: inline-block;
+  position: relative;
+  width: 0.42em;
+  height: 1.1em;
+  margin-left: 0.35em;
+}
+
+.bouncer::before,
+.bouncer::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0.42em;
+  height: 0.42em;
+  border-radius: 50%;
+}
+
+/* The dot */
+.bouncer::before {
+  background: var(--rust);
+  transform-origin: 50% 100%;
+  animation: dot-hop 4s infinite;
+}
+
+/* Its shadow */
+.bouncer::after {
+  height: 0.1em;
+  bottom: -0.08em;
+  background: rgba(0, 0, 0, 0.55);
+  animation: dot-shadow 4s infinite;
+}
+
+@keyframes dot-hop {
+  0%,
+  55%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+    animation-timing-function: ease-in-out;
+  }
+  6% {
+    transform: translateY(0) scale(1.15, 0.85);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  20% {
+    transform: translateY(-0.65em) scale(0.96, 1.04);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+  34% {
+    transform: translateY(0) scale(1.14, 0.86);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  43% {
+    transform: translateY(-0.24em) scale(1, 1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.3);
+  }
+  50% {
+    transform: translateY(0) scale(1.06, 0.94);
+    animation-timing-function: ease-out;
+  }
+}
+
+@keyframes dot-shadow {
+  0%,
+  6%,
+  34%,
+  50%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  20% {
+    transform: scale(0.6);
+    opacity: 0.45;
+  }
+  43% {
+    transform: scale(0.85);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bouncer::before,
+  .bouncer::after {
+    animation: none;
+  }
 }

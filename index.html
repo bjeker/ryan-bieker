@@ -9,7 +9,6 @@
       content="Ryan Bieker is a full-stack software engineer and game developer in Austin, Texas. Work history, Dot apps, games and projects."
     />
     <link rel="canonical" href="https://ryanbieker.com" />
-    <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg" />
     <link rel="icon" type="image/x-icon" href="imgs/favicon.ico" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
@@ -38,14 +37,21 @@
           Boot and Angular, and games with C++ and Unreal Engine 5.
         </p>
         <div class="spot" data-v="home">
-          <h2>Meet Dot</h2>
+          <h2>Meet Dot<span class="bouncer" aria-hidden="true"></span></h2>
           <p>Everyday apps I built because the ones I used didn't have what I needed.</p>
           <div class="screens">
-            <a href="#dot"><img src="shots/cast1.jpg" alt="" width="585" height="1170" />Dotcast</a>
-            <a href="#dot"
+            <a href="#dot" data-shots="cast" data-tag="Weather"
+              ><img src="shots/cast1.jpg" alt="" width="585" height="1170" />Dotcast</a
+            >
+            <a href="#dot" data-shots="budget" data-tag="Budgeting"
               ><img src="shots/budget1.jpg" alt="" width="585" height="1170" />Dotbudget</a
             >
-            <a href="#dot"><img src="shots/pad1.jpg" alt="" width="585" height="1170" />Dotpad</a>
+            <a href="#dot" data-shots="pad" data-tag="Tasks and notes"
+              ><img src="shots/pad1.jpg" alt="" width="585" height="1170" />Dotpad</a
+            >
+            <a href="#dot" data-shots="player" data-tag="Music"
+              ><img src="shots/player1.jpg" alt="" width="585" height="1170" />Dotplayer</a
+            >
           </div>
           <a class="btn main wide-link" href="#dot">Explore Dot</a>
         </div>
@@ -476,6 +482,7 @@
               has a space tab for planets, the moon, meteor showers and ISS passes.
             </p>
             <div class="go">
+              <button type="button" class="btn notes" data-study="dotcast">Design notes</button>
               <a href="https://bjeker.github.io/dotcast/" target="_blank" rel="noopener"
                 >Open Dotcast</a
               >
@@ -530,6 +537,7 @@
               markdown backup.
             </p>
             <div class="go">
+              <button type="button" class="btn notes" data-study="dotbudget">Design notes</button>
               <a href="https://bjeker.github.io/dotbudget/" target="_blank" rel="noopener"
                 >Open Dotbudget</a
               >
@@ -584,8 +592,64 @@
               device, with markdown backup.
             </p>
             <div class="go">
+              <button type="button" class="btn notes" data-study="dotpad">Design notes</button>
               <a href="https://bjeker.github.io/dotpad/" target="_blank" rel="noopener"
                 >Open Dotpad</a
+              >
+            </div>
+          </article>
+          <article class="app">
+            <div class="id">
+              <img class="icon" src="imgs/icons/dotplayer.png" width="192" height="192" alt="" />
+              <h3>Dotplayer</h3>
+            </div>
+            <div class="car">
+              <div class="track" tabindex="0" role="group" aria-label="Dotplayer screenshots">
+                <figure>
+                  <img
+                    src="shots/player1.jpg"
+                    alt="Dotplayer screenshot: Albums"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Albums</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/player2.jpg"
+                    alt="Dotplayer screenshot: Now playing"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Now playing</figcaption>
+                </figure>
+                <figure>
+                  <img
+                    src="shots/player3.jpg"
+                    alt="Dotplayer screenshot: Visualizer"
+                    width="585"
+                    height="1170"
+                    loading="lazy"
+                  />
+                  <figcaption>Visualizer</figcaption>
+                </figure>
+              </div>
+              <div class="ctl">
+                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
+                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
+                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+            <p>
+              A music player for your own files, built around big cover art and a dot visualizer.
+              Your music stays on your device, and there's a Windows version too.
+            </p>
+            <div class="go">
+              <button type="button" class="btn notes" data-study="dotplayer">Design notes</button>
+              <a href="https://bjeker.github.io/dotplayer/" target="_blank" rel="noopener"
+                >Open Dotplayer</a
               >
             </div>
           </article>
@@ -1021,6 +1085,251 @@
       <!-- Footer -->
       <footer>2024 – 2026 Ryan Bieker</footer>
     </main>
+
+    <!-- Design notes: one panel per Dot app -->
+    <dialog class="study" id="study-dotcast" aria-labelledby="study-dotcast-title">
+      <div class="study-bar">
+        <h2 id="study-dotcast-title">Dotcast</h2>
+        <button type="button" data-close>Close</button>
+      </div>
+      <p class="why">A weather app I can read at a glance, from one place, without an account.</p>
+      <h3>Use cases</h3>
+      <ul>
+        <li>
+          <b>Before heading out</b> Check the current conditions, the hours ahead and the week.
+        </li>
+        <li><b>Planning a trip</b> Save more than one place and switch between them.</li>
+        <li><b>Watching a storm</b> Play the radar over the map.</li>
+        <li>
+          <b>A clear night</b> See planets, the moon, meteor showers and space station passes.
+        </li>
+      </ul>
+      <h3>Design decisions</h3>
+      <div class="decision">
+        <h4>What should I see first?</h4>
+        <p>A flip board that states the weather in plain words.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Words are faster to take in than a grid of icons.</dd>
+          <dt>Tradeoff</dt>
+          <dd>It shows less at once, so detail lives further down.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>Should people have to sign up?</h4>
+        <p>No account and no API key.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Opening the app should be the whole setup.</dd>
+          <dt>Tradeoff</dt>
+          <dd>I depend on free public services staying available.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>What happens with a bad signal?</h4>
+        <p>The app opens offline and keeps the last forecast.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Weather gets checked in places with weak reception.</dd>
+          <dt>Tradeoff</dt>
+          <dd>An old forecast has to be clearly dated.</dd>
+        </dl>
+      </div>
+      <h3>Stack and reasoning</h3>
+      <dl class="stack">
+        <dt>HTML, CSS and JavaScript</dt>
+        <dd>Small enough to host as static files, with no build step to maintain.</dd>
+        <dt>Progressive web app</dt>
+        <dd>One codebase that installs on phones and computers, with no app store.</dd>
+        <dt>Open-Meteo</dt>
+        <dd>Free forecasts and place search without a key.</dd>
+        <dt>Leaflet with radar tiles</dt>
+        <dd>A proven map library, so I could spend effort on the weather itself.</dd>
+        <dt>astronomy-engine and satellite.js</dt>
+        <dd>Sky positions are worked out on the device. Versions are pinned in the repo.</dd>
+      </dl>
+    </dialog>
+    <dialog class="study" id="study-dotbudget" aria-labelledby="study-dotbudget-title">
+      <div class="study-bar">
+        <h2 id="study-dotbudget-title">Dotbudget</h2>
+        <button type="button" data-close>Close</button>
+      </div>
+      <p class="why">
+        Daily budgeting apps lacked features I only had in a custom spreadsheet, so I built the
+        spreadsheet into an app.
+      </p>
+      <h3>Use cases</h3>
+      <ul>
+        <li><b>Between paychecks</b> See what is left to spend in the current period.</li>
+        <li><b>At the register</b> Add a purchase in a few taps.</li>
+        <li><b>Bills and investing</b> Track what repeats monthly or every two weeks.</li>
+        <li><b>Looking back</b> See each day of free spending as an orbit of purchases.</li>
+      </ul>
+      <h3>Design decisions</h3>
+      <div class="decision">
+        <h4>How do I budget?</h4>
+        <p>By pay period, not by calendar month.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Money arrives by paycheck, so the question is what lasts until the next one.</dd>
+          <dt>Tradeoff</dt>
+          <dd>Monthly totals are less direct.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>What should the main screen be?</h4>
+        <p>A paper receipt.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>A receipt is already how people picture what they spent.</dd>
+          <dt>Tradeoff</dt>
+          <dd>It favors a narrow, phone-first layout.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>How do patterns show up?</h4>
+        <p>A spending orbit: one ring per day, one planet per purchase.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Large purchases stand out without reading a table.</dd>
+          <dt>Tradeoff</dt>
+          <dd>It needed custom drawing and gesture work.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>Where does the data live?</h4>
+        <p>On the device, with a markdown backup I can export.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Budget details are private, and a text file stays readable.</dd>
+          <dt>Tradeoff</dt>
+          <dd>There is no automatic sync between devices.</dd>
+        </dl>
+      </div>
+      <h3>Stack and reasoning</h3>
+      <dl class="stack">
+        <dt>HTML, CSS and JavaScript, no libraries</dt>
+        <dd>Nothing to update or audit but my own code.</dd>
+        <dt>Progressive web app</dt>
+        <dd>Installs to the home screen and works offline.</dd>
+        <dt>Browser local storage</dt>
+        <dd>Enough for one person and needs no server.</dd>
+        <dt>Self-hosted fonts</dt>
+        <dd>The look holds up offline, with no font requests to other sites.</dd>
+      </dl>
+    </dialog>
+    <dialog class="study" id="study-dotpad" aria-labelledby="study-dotpad-title">
+      <div class="study-bar">
+        <h2 id="study-dotpad-title">Dotpad</h2>
+        <button type="button" data-close>Close</button>
+      </div>
+      <p class="why">One quiet place for tasks, groceries and notes that connect to each other.</p>
+      <h3>Use cases</h3>
+      <ul>
+        <li><b>Planning the week</b> List tasks with details and tags.</li>
+        <li><b>At the store</b> Keep a grocery list that works without signal.</li>
+        <li><b>Connecting ideas</b> Link notes and tasks, then explore them in a graph.</li>
+        <li><b>Keeping a copy</b> Export everything to markdown.</li>
+      </ul>
+      <h3>Design decisions</h3>
+      <div class="decision">
+        <h4>One app or three?</h4>
+        <p>Tasks, groceries and notes share one app.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>I switch between them in the same day.</dd>
+          <dt>Tradeoff</dt>
+          <dd>Each tool has to stay simple to avoid clutter.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>How should notes connect?</h4>
+        <p>Links between notes, with a graph view inspired by Obsidian.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Seeing connections helps me find related ideas.</dd>
+          <dt>Tradeoff</dt>
+          <dd>A graph gets busy as notes pile up.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>Where does the data live?</h4>
+        <p>On the device, with a markdown backup.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Private by default and easy to move elsewhere.</dd>
+          <dt>Tradeoff</dt>
+          <dd>Backups are up to the person using it.</dd>
+        </dl>
+      </div>
+      <h3>Stack and reasoning</h3>
+      <dl class="stack">
+        <dt>HTML, CSS and JavaScript</dt>
+        <dd>Fast to change and easy to host.</dd>
+        <dt>Progressive web app</dt>
+        <dd>Feels like a native app on Android and iOS.</dd>
+        <dt>Canvas graph drawn by hand</dt>
+        <dd>Full control of the dot style without a graph library.</dd>
+        <dt>Markdown</dt>
+        <dd>Plain text that other note tools can open.</dd>
+      </dl>
+    </dialog>
+    <dialog class="study" id="study-dotplayer" aria-labelledby="study-dotplayer-title">
+      <div class="study-bar">
+        <h2 id="study-dotplayer-title">Dotplayer</h2>
+        <button type="button" data-close>Close</button>
+      </div>
+      <p class="why">A player for music I own, where the cover art gets the room it deserves.</p>
+      <h3>Use cases</h3>
+      <ul>
+        <li><b>A folder of albums</b> Pick it once and browse by cover.</li>
+        <li><b>Listening offline</b> Play without a subscription or a connection.</li>
+        <li><b>Lossless listening</b> Use the Windows version for bit-perfect output.</li>
+        <li><b>Having it on screen</b> Switch to the dot visualizer.</li>
+      </ul>
+      <h3>Design decisions</h3>
+      <div class="decision">
+        <h4>Where does the music come from?</h4>
+        <p>Your own files. Nothing is uploaded.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Owning files means the library does not change under me.</dd>
+          <dt>Tradeoff</dt>
+          <dd>There is no streaming catalog.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>What about missing covers?</h4>
+        <p>An optional online lookup that you turn on.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>It sends only album and artist names, and only when asked.</dd>
+          <dt>Tradeoff</dt>
+          <dd>Without it, some albums show placeholder art.</dd>
+        </dl>
+      </div>
+      <div class="decision">
+        <h4>Can a browser do bit-perfect audio?</h4>
+        <p>No, so I built a second, native Windows app.</p>
+        <dl>
+          <dt>Why</dt>
+          <dd>Exclusive mode needs direct access to the sound device.</dd>
+          <dt>Tradeoff</dt>
+          <dd>Two codebases to keep in step.</dd>
+        </dl>
+      </div>
+      <h3>Stack and reasoning</h3>
+      <dl class="stack">
+        <dt>HTML, CSS and JavaScript (web)</dt>
+        <dd>The same simple, installable approach as the other Dot apps.</dd>
+        <dt>My own tag reader</dt>
+        <dd>Reads titles and cover art, with size limits because files are untrusted.</dd>
+        <dt>C++ with WASAPI (Windows)</dt>
+        <dd>For audiophile listening: WASAPI exclusive mode bypasses the Windows mixer, so lossless files reach the DAC without resampling or other apps’ sounds mixed in.</dd>
+        <dt>GitHub Actions</dt>
+        <dd>Builds the Windows release and its checksum automatically.</dd>
+      </dl>
+    </dialog>
 
     <script src="js/main.js"></script>
   </body>

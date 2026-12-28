@@ -11,7 +11,9 @@
  *   7. Build steps (Dot)
  *   8. Bookshelf (Books)
  *   9. Photo viewer (Home)
- *  10. Tabs
+ *  10. Design notes
+ *  11. Home: Dot app previews
+ *  12. Tabs
  */
 
 /* ---------- 1. Helpers ---------- */
@@ -420,7 +422,108 @@ viewer.addEventListener("touchend", (event) => {
   showPhoto(photoIndex + (distance < 0 ? 1 : -1));
 });
 
-/* ---------- 10. Tabs ---------- */
+/* ---------- 10. Design notes ---------- */
+
+const studies = $$(".study");
+
+$$("[data-study]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const panel = $(`#study-${button.dataset.study}`);
+    panel.showModal();
+    panel.scrollTop = 0;
+  });
+});
+
+studies.forEach((panel) => {
+  panel.addEventListener("click", (event) => {
+    // The Close button, or a tap on the dimmed area outside the panel.
+    const outside = event.target === panel && event.clientX < panel.getBoundingClientRect().left;
+    if (outside || event.target.closest("[data-close]")) panel.close();
+  });
+});
+
+/* ---------- 11. Home: Dot app previews ---------- */
+
+// Each tile flips through its app's screenshots: on hover or keyboard focus with a
+// mouse, and by taking turns on touch screens.
+const tiles = $$(".screens a");
+const canHover = matchMedia("(hover: hover)").matches;
+
+const previews = tiles.map((tile) => {
+  const first = tile.querySelector("img");
+  const frame = document.createElement("span");
+  frame.className = "frame";
+  first.before(frame);
+  first.classList.add("on");
+  frame.append(first);
+
+  const extras = [2, 3].map((number) => {
+    const image = first.cloneNode();
+    image.classList.remove("on");
+    image.loading = "lazy";
+    image.src = `shots/${tile.dataset.shots}${number}.jpg`;
+    frame.append(image);
+    return image;
+  });
+
+  const tag = document.createElement("small");
+  tag.textContent = tile.dataset.tag;
+  tile.append(tag);
+
+  const images = [first, ...extras];
+  let current = 0;
+  let timer = null;
+
+  function show(index) {
+    current = index;
+    images.forEach((image, i) => image.classList.toggle("on", i === index));
+  }
+
+  return {
+    start() {
+      if (prefersReducedMotion || timer) return;
+      tile.classList.add("playing");
+      show((current + 1) % images.length);
+      timer = setInterval(() => show((current + 1) % images.length), 1100);
+    },
+    stop() {
+      clearInterval(timer);
+      timer = null;
+      tile.classList.remove("playing");
+      if (current !== 0) show(0);
+    },
+  };
+});
+
+if (canHover) {
+  tiles.forEach((tile, i) => {
+    tile.addEventListener("pointerenter", () => previews[i].start());
+    tile.addEventListener("pointerleave", () => previews[i].stop());
+    tile.addEventListener("focus", () => previews[i].start());
+    tile.addEventListener("blur", () => previews[i].stop());
+  });
+} else if (!prefersReducedMotion) {
+  let turn = -1;
+  let rotation = null;
+  const nextTile = () => {
+    previews[turn]?.stop();
+    turn = (turn + 1) % previews.length;
+    previews[turn].start();
+  };
+
+  new IntersectionObserver(
+    ([entry]) => {
+      clearInterval(rotation);
+      previews.forEach((preview) => preview.stop());
+      if (!entry.isIntersecting) return;
+      nextTile();
+      rotation = setInterval(nextTile, 2400);
+    },
+    { threshold: 0.35 },
+  ).observe($(".screens"));
+}
+
+/* ---------- 12. Tabs ---------- */
 
 // Shows the section that matches the address, for example #work.
 function showTab(isFirstLoad) {
@@ -446,6 +549,7 @@ function showTab(isFirstLoad) {
 document.documentElement.classList.add("tabbed");
 addEventListener("hashchange", () => {
   viewer.close();
+  studies.forEach((panel) => panel.close());
   showTab(false);
 });
 addEventListener("load", () => {
