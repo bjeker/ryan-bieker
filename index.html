@@ -23,14 +23,21 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="imgs/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="imgs/favicon.svg" />
-    <link rel="stylesheet" href="css/style.css?v=c2e9e86a" />
+    <link rel="preload" href="fonts/libre-franklin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/libre-franklin-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/libre-franklin-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/doto-round-900.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/style.css?v=fe03de14" />
   </head>
   <body>
     <!-- Navigation -->
     <nav aria-label="Tabs">
-      <div class="wrap">
-        <a href="#home">Home</a><a href="#work">Work</a><a href="#dot">Dot</a
-        ><a href="#portfolio">Portfolio</a><a href="#play">Play</a><a href="#books">Books</a>
+      <div>
+        <a class="home" href="#home" aria-label="RB, home">RB</a>
+        <a href="#work">Work</a>
+        <a href="#dot">Dot</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#play">Play</a>
       </div>
     </nav>
 
@@ -52,19 +59,23 @@
         <div class="spot" data-v="home">
           <h2>Meet Dot<span class="bouncer" aria-hidden="true"></span></h2>
           <p>Everyday apps I built because the ones I used didn't have what I needed.</p>
-          <div class="screens">
-            <a href="#dot-dotcast"
-              ><img src="shots/cast1.jpg" alt="" width="585" height="1170" />Dotcast<small>Weather</small></a
-            >
-            <a href="#dot-dotbudget"
-              ><img src="shots/budget1.jpg" alt="" width="585" height="1170" />Dotbudget<small>Budgeting</small></a
-            >
-            <a href="#dot-dotpad"
-              ><img src="shots/pad1.jpg" alt="" width="585" height="1170" />Dotpad<small>Tasks and notes</small></a
-            >
-            <a href="#dot-dotplayer"
-              ><img src="shots/player1.jpg" alt="" width="585" height="1170" />Dotplayer<small>Music</small></a
-            >
+          <div class="bento">
+            <a class="tile cast" href="#dot-dotcast">
+              <span><b>Dotcast</b><small>The weather at a glance.</small></span>
+              <img src="shots/thumb/cast1.webp" alt="" width="480" height="960" />
+            </a>
+            <a class="tile budget" href="#dot-dotbudget">
+              <span><b>Dotbudget</b><small>My budget spreadsheet, as an app.</small></span>
+              <img src="shots/thumb/budget1.webp" alt="" width="480" height="960" />
+            </a>
+            <a class="tile pad" href="#dot-dotpad">
+              <span><b>Dotpad</b><small>Tasks and notes together.</small></span>
+              <img src="shots/thumb/pad1.webp" alt="" width="480" height="960" />
+            </a>
+            <a class="tile player" href="#dot-dotplayer">
+              <span><b>Dotplayer</b><small>Your own music library.</small></span>
+              <img src="shots/thumb/player1.webp" alt="" width="480" height="960" />
+            </a>
           </div>
           <a class="btn main wide-link" href="#dot">Explore Dot</a>
         </div>
@@ -506,11 +517,7 @@
                   <figcaption>Space tab, tonight’s sky</figcaption>
                 </figure>
               </div>
-              <div class="ctl">
-                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
-                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
-                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
-              </div>
+              <div class="ctl"></div>
             </div>
             <p>
               A calm weather app with a dot-matrix flip board. Works offline, needs no API key, and
@@ -561,11 +568,7 @@
                   <figcaption>Spending orbit</figcaption>
                 </figure>
               </div>
-              <div class="ctl">
-                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
-                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
-                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
-              </div>
+              <div class="ctl"></div>
             </div>
             <p>
               A budgeting app built around two-week paychecks, with a spending orbit view and
@@ -616,11 +619,7 @@
                   <figcaption>Graph view</figcaption>
                 </figure>
               </div>
-              <div class="ctl">
-                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
-                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
-                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
-              </div>
+              <div class="ctl"></div>
             </div>
             <p>
               Tasks, a grocery list and linked notes with a graph view. Your data stays on your
@@ -671,11 +670,7 @@
                   <figcaption>Visualizer</figcaption>
                 </figure>
               </div>
-              <div class="ctl">
-                <button type="button" data-step="-1" aria-label="Previous screenshot">‹</button
-                ><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span
-                ><button type="button" data-step="1" aria-label="Next screenshot">›</button>
-              </div>
+              <div class="ctl"></div>
             </div>
             <p>
               A music player for your own files, built around big cover art and a dot visualizer.
@@ -779,9 +774,9 @@
       <section id="portfolio" data-v="portfolio">
         <h2>Portfolio</h2>
         <div class="work">
-          <article class="item game c-rust">
+          <h3>Games</h3>
+          <article class="game c-rust">
             <video
-              class="shot"
               src="media/y2k_pan.mp4"
               poster="media/y2k_pan.jpg"
               width="606"
@@ -792,27 +787,23 @@
               preload="none"
               aria-label="Y2K Infinite gameplay"
             ></video>
-            <div class="txt">
-              <h3>Y2K Infinite</h3>
-              <p>
-                A first-person interactive game set in a liminal space, built with C++ and
-                Blueprints.
-              </p>
-              <p class="with">
-                Unreal Engine 5, C++, Blender, FL Studio, Azure DevOps, Jira, level design
-              </p>
-              <a
-                class="go"
-                href="https://bjeker.itch.io/y2k-infinite"
-                target="_blank"
-                rel="noopener"
-                >Play Y2K Infinite on itch.io</a
-              >
+            <div class="about-it">
+              <h4>Y2K Infinite</h4>
+              <p>A first-person interactive game set in a liminal space, built with C++ and Blueprints.</p>
+              <ul class="chips">
+                <li>Unreal Engine 5</li>
+                <li>C++</li>
+                <li>Blender</li>
+                <li>FL Studio</li>
+                <li>Azure DevOps</li>
+                <li>Jira</li>
+                <li>Level design</li>
+              </ul>
+              <a class="btn main" href="https://bjeker.itch.io/y2k-infinite" target="_blank" rel="noopener" aria-label="Play Y2K Infinite on itch.io">Play game</a>
             </div>
           </article>
-          <article class="item game c-denim">
+          <article class="game c-denim">
             <video
-              class="shot"
               src="media/bleak_two.mp4"
               poster="media/bleak_two.jpg"
               width="480"
@@ -823,86 +814,50 @@
               preload="none"
               aria-label="Bleak Contact gameplay"
             ></video>
-            <div class="txt">
-              <h3>Bleak Contact</h3>
+            <div class="about-it">
+              <h4>Bleak Contact</h4>
               <p>A first-person interactive story game, built with C++ and Blueprints.</p>
-              <p class="with">
-                Unreal Engine 5, C++, Blender, Azure DevOps, level design, whiteboxing
-              </p>
-              <a
-                class="go"
-                href="https://bjeker.itch.io/bleak-contact"
-                target="_blank"
-                rel="noopener"
-                >Play Bleak Contact on itch.io</a
-              >
+              <ul class="chips">
+                <li>Unreal Engine 5</li>
+                <li>C++</li>
+                <li>Blender</li>
+                <li>Azure DevOps</li>
+                <li>Level design</li>
+                <li>Whiteboxing</li>
+              </ul>
+              <a class="btn main" href="https://bjeker.itch.io/bleak-contact" target="_blank" rel="noopener" aria-label="Play Bleak Contact on itch.io">Play game</a>
             </div>
           </article>
-          <article class="item code c-gold">
-            <div class="shot iconbox">
-              <img
-                src="imgs/card.png"
-                alt="War Card Game icon"
-                width="300"
-                height="300"
-                loading="lazy"
-              />
-            </div>
-            <div class="txt">
-              <h3>War Card Game</h3>
-              <p>A two-player take on War with a twist, including a player-versus-AI mode.</p>
-              <p class="with">Java, Swing, JUnit, Javadocs, code reviews</p>
-              <a
-                class="go"
-                href="https://github.com/bjeker/war-card-game"
-                target="_blank"
-                rel="noopener"
-                >View War Card Game on GitHub</a
-              >
-            </div>
-          </article>
-          <article class="item code c-sage">
-            <div class="shot iconbox">
-              <img src="imgs/w.png" alt="Wordle icon" width="300" height="300" loading="lazy" />
-            </div>
-            <div class="txt">
-              <h3>Wordle</h3>
-              <p>
-                A word game inspired by Wordle, with a word dictionary, colored feedback and
-                scoring.
-              </p>
-              <p class="with">C#, .NET, scripting, game design</p>
-              <a class="go" href="https://github.com/bjeker/wordle" target="_blank" rel="noopener"
-                >View Wordle on GitHub</a
-              >
-            </div>
-          </article>
-          <article class="item code c-bone">
-            <div class="shot iconbox">
-              <img
-                src="imgs/leaf.png"
-                alt="Wall-E Impact Plugin leaf icon"
-                width="300"
-                height="300"
-                loading="lazy"
-              />
-            </div>
-            <div class="txt">
-              <h3>Wall-E Impact Plugin</h3>
-              <p>
-                Uses the Impact Framework to estimate carbon emissions of game engines such as
-                Unreal Engine 5 and Unity.
-              </p>
-              <p class="with">TypeScript, Node.js, YAML, Unity</p>
-              <a
-                class="go"
-                href="https://github.com/bjeker/wall-e-impact"
-                target="_blank"
-                rel="noopener"
-                >View the plugin on GitHub</a
-              >
-            </div>
-          </article>
+          <h3>Code</h3>
+          <div class="repos">
+            <article class="repo c-gold">
+              <img src="imgs/card.png" alt="" width="300" height="300" loading="lazy" />
+              <div>
+                <h4>War Card Game</h4>
+                <p>A two-player take on War with a twist, including a player-versus-AI mode.</p>
+                <p class="with">Java, Swing, JUnit, Javadocs, code reviews</p>
+              </div>
+              <a class="btn" href="https://github.com/bjeker/war-card-game" target="_blank" rel="noopener" aria-label="View War Card Game code on GitHub">View code</a>
+            </article>
+            <article class="repo c-sage">
+              <img src="imgs/w.png" alt="" width="300" height="300" loading="lazy" />
+              <div>
+                <h4>Wordle</h4>
+                <p>A word game inspired by Wordle, with a word dictionary, colored feedback and scoring.</p>
+                <p class="with">C#, .NET, scripting, game design</p>
+              </div>
+              <a class="btn" href="https://github.com/bjeker/wordle" target="_blank" rel="noopener" aria-label="View Wordle code on GitHub">View code</a>
+            </article>
+            <article class="repo c-bone">
+              <img src="imgs/leaf.png" alt="" width="300" height="300" loading="lazy" />
+              <div>
+                <h4>Wall-E Impact Plugin</h4>
+                <p>Uses the Impact Framework to estimate carbon emissions of game engines such as Unreal Engine 5 and Unity.</p>
+                <p class="with">TypeScript, Node.js, YAML, Unity</p>
+              </div>
+              <a class="btn" href="https://github.com/bjeker/wall-e-impact" target="_blank" rel="noopener" aria-label="View Wall-E Impact Plugin code on GitHub">View code</a>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -911,7 +866,7 @@
         <h2>Play</h2>
         <p>Gameplay from my Unreal Engine games and experiments.</p>
         <div class="play">
-          <figure>
+          <figure class="clip y2k">
             <video
               src="media/y2k_pan.mp4"
               poster="media/y2k_pan.jpg"
@@ -923,15 +878,10 @@
               preload="none"
               aria-label="Y2K Infinite gameplay."
             ></video>
-            <figcaption>
-              Y2K Infinite<span
-                ><a href="https://bjeker.itch.io/y2k-infinite" target="_blank" rel="noopener"
-                  >Play it on itch.io</a
-                ></span
-              >
-            </figcaption>
+            <a class="btn main playnow" href="https://bjeker.itch.io/y2k-infinite" target="_blank" rel="noopener" aria-label="Play Y2K Infinite on itch.io">Play game</a>
+            <figcaption>Y2K Infinite</figcaption>
           </figure>
-          <figure>
+          <figure class="clip bleak">
             <video
               src="media/bleak_two.mp4"
               poster="media/bleak_two.jpg"
@@ -943,15 +893,10 @@
               preload="none"
               aria-label="Bleak Contact gameplay."
             ></video>
-            <figcaption>
-              Bleak Contact<span
-                ><a href="https://bjeker.itch.io/bleak-contact" target="_blank" rel="noopener"
-                  >Play it on itch.io</a
-                ></span
-              >
-            </figcaption>
+            <a class="btn main playnow" href="https://bjeker.itch.io/bleak-contact" target="_blank" rel="noopener" aria-label="Play Bleak Contact on itch.io">Play game</a>
+            <figcaption>Bleak Contact</figcaption>
           </figure>
-          <figure>
+          <figure class="clip bowling">
             <video
               src="media/bowling.mp4"
               poster="media/bowling.jpg"
@@ -965,7 +910,7 @@
             ></video>
             <figcaption>Bullet Time Bowling Test</figcaption>
           </figure>
-          <figure>
+          <figure class="clip puzzle">
             <video
               src="media/puzzle.mp4"
               poster="media/puzzle.jpg"
@@ -979,7 +924,7 @@
             ></video>
             <figcaption>Puzzle Cube Grab Test</figcaption>
           </figure>
-          <figure>
+          <figure class="clip zero">
             <img
               src="media/test_one.jpg"
               alt="Zero Gravity Wall Jumping Test in the Unreal editor"
@@ -992,111 +937,6 @@
         </div>
       </section>
 
-      <!-- Books -->
-      <section id="books" data-v="books">
-        <h2>Books</h2>
-        <p>I’m working through my reading backlog. Tap a book to pull its library card.</p>
-        <div class="case">
-          <div class="bay">
-            <div class="row">
-              <button
-                type="button"
-                class="vol c-denim"
-                aria-pressed="false"
-                data-author="Jason Gregory"
-                data-shelf="Software and games"
-              >
-                <span>Game Engine Architecture</span></button
-              ><button
-                type="button"
-                class="vol c-bone"
-                aria-pressed="false"
-                data-author="Akenine-Möller, Haines and others"
-                data-shelf="Software and games"
-              >
-                <span>Real-Time Rendering</span></button
-              ><button
-                type="button"
-                class="vol c-rust"
-                aria-pressed="false"
-                data-author="Joshua Bloch"
-                data-shelf="Software and games"
-              >
-                <span>Effective Java</span></button
-              ><button
-                type="button"
-                class="vol c-sage"
-                aria-pressed="false"
-                data-author="Sam Newman"
-                data-shelf="Software and games"
-              >
-                <span>Building Microservices</span>
-              </button>
-            </div>
-            <p class="plate"><span>Software and games</span></p>
-          </div>
-          <div class="bay">
-            <div class="row">
-              <button
-                type="button"
-                class="vol c-gold"
-                aria-pressed="false"
-                data-author="Marcus Aurelius"
-                data-shelf="Philosophy"
-              >
-                <span>Meditations</span></button
-              ><button
-                type="button"
-                class="vol c-sage"
-                aria-pressed="false"
-                data-author="Plato"
-                data-shelf="Philosophy"
-              >
-                <span>The Republic</span></button
-              ><button
-                type="button"
-                class="vol c-rust"
-                aria-pressed="false"
-                data-author="Plato"
-                data-shelf="Philosophy"
-              >
-                <span>The Last Days of Socrates</span></button
-              ><button
-                type="button"
-                class="vol c-bone"
-                aria-pressed="false"
-                data-author=""
-                data-shelf="Philosophy"
-              >
-                <span>Bushido Code of the Samurai</span>
-              </button>
-            </div>
-            <p class="plate"><span>Philosophy</span></p>
-          </div>
-          <div class="bay">
-            <div class="row">
-              <button
-                type="button"
-                class="vol c-denim"
-                aria-pressed="false"
-                data-author="Mark Z. Danielewski"
-                data-shelf="Fiction"
-              >
-                <span>House of Leaves</span></button
-              ><button
-                type="button"
-                class="vol c-gold"
-                aria-pressed="false"
-                data-author="George Orwell"
-                data-shelf="Fiction"
-              >
-                <span>Animal Farm</span>
-              </button>
-            </div>
-            <p class="plate"><span>Fiction</span></p>
-          </div>
-        </div>
-      </section>
 
       <!-- Contact -->
       <section id="contact">
@@ -1366,6 +1206,6 @@
       </dl>
     </dialog>
 
-    <script src="js/main.js?v=c2e9e86a"></script>
+    <script src="js/main.js?v=fe03de14"></script>
   </body>
 </html>

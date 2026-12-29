@@ -7,12 +7,12 @@
  *   3. Dot-matrix header sign
  *   4. Gameplay clips
  *   5. Austin clock
- *   6. Screenshot carousels (Dot)
+ *   6. Screenshot showcases (Dot)
  *   7. Build steps (Dot)
- *   8. Bookshelf (Books)
- *   9. Photo viewer (Home)
- *  10. Design notes
- *  11. Tabs
+ *   8. Photo viewer (Home)
+ *  9. Design notes
+ *  10. Tabs
+ *  11. Liquid tab bar
  */
 
 /* ---------- 1. Helpers ---------- */
@@ -64,43 +64,56 @@ const TAB_WORDS = {
   dot: "DOT",
   portfolio: "PORTFOLIO",
   play: "PLAY",
-  books: "BOOKS",
 };
 
+// The board works like an old departures sign: every character has its own flap,
+// which riffles through a few letters before it lands.
 const sign = $("#sign");
 const colors = {
   lit: cssColor("gold"),
-  hover: cssColor("bone"),
-  glow: cssColor("rust"),
-  unlit: "#453e33",
+  unlit: "#322e27",
+  top: "#1c1915",
+  bottom: "#151310",
+  seam: "#0b0a08",
 };
+
+const STEP = 95; // milliseconds for one flap to fall
+const LETTERS = Object.keys(FONT);
 
 const homeTitle = document.title;
 let frame = null; // the pending redraw, if there is one
 let currentTab = "home";
-let letterDots = []; // each one is { from, to, delay }
-let morphStartedAt = 0;
-let pointer = null; // [x, y] while the pointer is over the sign
-let pitch = 10; // distance between dots, in pixels
-let columns = 67;
-let rows = 9;
+const flaps = new Map(); // "row,column" to { letters, start, x, y }
+let tile = { width: 30, height: 42, gap: 3 };
 
-// Returns the [column, row] of every lit dot in a line of text.
-function textToDots(text, offsetX, offsetY) {
-  const dots = [];
-  [...text].forEach((letter, index) => {
-    FONT[letter]?.forEach((line, y) => {
-      [...line].forEach((bit, x) => {
-        if (bit === "1") dots.push([offsetX + index * 6 + x, offsetY + y]);
-      });
-    });
-  });
-  return dots;
+// The letter a flap shows now, the one it is turning to and how far it has got.
+function flapState(flap, now) {
+  const steps = flap.letters.length - 1;
+  const time = Math.min(steps, Math.max(0, (now - flap.start) / STEP));
+  const step = Math.floor(time);
+  return {
+    from: flap.letters[step],
+    to: flap.letters[Math.min(steps, step + 1)],
+    turn: time - step,
+    moving: now - flap.start < steps * STEP,
+  };
 }
 
-// Lays out the sign for the current tab and starts the dots moving.
-// When animateFromPrevious is false, the dots fly in from random places.
-function setSign(animateFromPrevious) {
+// Sends one flap through a few random letters to the target.
+function flipTo(flap, target, delay) {
+  const now = performance.now();
+  const { from } = flapState(flap, now);
+  const extra = 3 + Math.floor(Math.random() * 4);
+  const random = () => LETTERS[Math.floor(Math.random() * LETTERS.length)];
+  flap.letters = prefersReducedMotion
+    ? [target]
+    : [from, ...Array.from({ length: extra }, random), target];
+  flap.start = now + delay;
+  requestDraw();
+}
+
+// Lays out the board for the current tab and flips whatever has to change.
+function setSign() {
   // The canvas replaces the plain heading, which stays available to screen readers.
   sign.style.display = "block";
   $("#name").style.cssText =
@@ -108,25 +121,29 @@ function setSign(animateFromPrevious) {
 
   const width = sign.clientWidth;
   const isNarrow = width < 620;
-  const stackName = currentTab === "home" && isNarrow;
-  const lines = stackName ? ["RYAN", "BIEKER"] : [TAB_WORDS[currentTab]];
+  const columns = isNarrow ? 9 : 11; // room for "PORTFOLIO", or the full name
+  const lines =
+    currentTab === "home" && isNarrow ? ["RYAN", "BIEKER"] : [TAB_WORDS[currentTab]];
 
-  pitch = stackName ? width / 37 : width / (isNarrow ? 55 : 67);
-  columns = Math.round(width / pitch);
-  rows = lines.length * 9 + 1;
-  sign.style.height = `${pitch * rows}px`;
+  const gap = isNarrow ? 4 : 6;
+  const tileWidth = (width - gap * (columns - 1)) / columns;
+  tile = { width: tileWidth, height: tileWidth * 1.4, gap };
+  sign.style.height = `${lines.length * tile.height + (lines.length - 1) * gap}px`;
 
-  const targets = lines.flatMap((line, index) => textToDots(line, 1, 1 + index * 9));
-  const previous = animateFromPrevious ? letterDots.map((dot) => dot.to) : [];
-
-  letterDots = targets.map((target, index) => ({
-    to: target,
-    from: previous.length
-      ? previous[index % previous.length]
-      : [Math.random() * columns, Math.random() * rows],
-    delay: Math.random() * 0.35,
-  }));
-  morphStartedAt = performance.now();
+  const wanted = new Set();
+  lines.forEach((line, row) => {
+    for (let column = 0; column < columns; column++) {
+      const key = `${row},${column}`;
+      const target = line[column] ?? " ";
+      wanted.add(key);
+      if (!flaps.has(key)) flaps.set(key, { letters: [" "], start: 0 });
+      const flap = flaps.get(key);
+      flap.x = column * (tile.width + gap);
+      flap.y = row * (tile.height + gap);
+      if (flap.letters.at(-1) !== target) flipTo(flap, target, column * 55 + row * 140);
+    }
+  });
+  flaps.forEach((flap, key) => wanted.has(key) || flaps.delete(key));
   requestDraw();
 }
 
@@ -141,78 +158,126 @@ function prepareCanvas(canvas) {
     canvas.height = height * scale;
     canvas.lastWidth = width;
     canvas.lastHeight = height;
-    canvas.getContext("2d").setTransform(scale, 0, 0, scale, 0, 0);
   }
 
   const context = canvas.getContext("2d");
+  context.setTransform(scale, 0, 0, scale, 0, 0);
   context.clearRect(0, 0, width, height);
   return context;
 }
 
-function drawDot(context, x, y, radius, color) {
-  context.fillStyle = color;
+// The top or bottom half of one flap. "squash" below 1 folds it toward the middle.
+function drawHalf(context, flap, letter, isTop, squash = 1) {
+  const { width, height } = tile;
+  const half = height / 2;
+  const middle = flap.y + half;
+
+  context.save();
+  context.translate(0, middle);
+  context.scale(1, squash);
+  context.translate(0, -middle);
+
   context.beginPath();
-  context.arc(x, y, radius, 0, Math.PI * 2);
+  const radius = width * 0.14;
+  context.roundRect(
+    flap.x,
+    isTop ? flap.y : middle,
+    width,
+    half,
+    isTop ? [radius, radius, 0, 0] : [0, 0, radius, radius],
+  );
+  context.fillStyle = isTop ? colors.top : colors.bottom;
   context.fill();
-}
+  context.clip();
 
-// 1 right under the pointer, fading to 0 six dots away.
-function pointerCloseness(x, y) {
-  if (!pointer) return 0;
-  return Math.max(0, 1 - Math.hypot(x - pointer[0], y - pointer[1]) / (pitch * 6));
-}
-
-function drawSign(now) {
-  const context = prepareCanvas(sign);
-  const progress = prefersReducedMotion ? 1 : (now - morphStartedAt) / 800;
-
-  // Unlit background grid.
-  for (let column = 0; column < columns; column++) {
-    for (let row = 0; row < rows; row++) {
-      const x = (column + 0.5) * pitch;
-      const y = (row + 0.5) * pitch;
-      const near = pointerCloseness(x, y);
-      drawDot(context, x, y, pitch * (0.14 + near * 0.2), near ? colors.glow : colors.unlit);
+  // The letter, as a 5 x 7 grid of dots centered on the flap.
+  const pitch = width / 6.4;
+  const left = flap.x + (width - pitch * 4) / 2;
+  const top = middle - pitch * 3;
+  for (let row = 0; row < 7; row++) {
+    for (let column = 0; column < 5; column++) {
+      const lit = FONT[letter]?.[row][column] === "1";
+      context.fillStyle = lit ? colors.lit : colors.unlit;
+      context.beginPath();
+      context.arc(
+        left + column * pitch,
+        top + row * pitch,
+        pitch * (lit ? 0.43 : 0.16),
+        0,
+        Math.PI * 2,
+      );
+      context.fill();
     }
   }
 
-  // Lit dots that spell the word.
-  for (const { from, to, delay } of letterDots) {
-    const linear = Math.min(1, Math.max(0, (progress - delay) / 0.65));
-    const eased = 1 - Math.pow(1 - linear, 3);
-    const x = (from[0] + (to[0] - from[0]) * eased + 0.5) * pitch;
-    const y = (from[1] + (to[1] - from[1]) * eased + 0.5) * pitch;
-    const near = pointerCloseness(x, y);
-    drawDot(context, x, y, pitch * (0.4 + near * 0.1), near > 0.45 ? colors.hover : colors.lit);
+  // A falling flap catches less light the flatter it gets.
+  if (squash < 1) {
+    context.fillStyle = `rgba(0, 0, 0, ${0.5 * (1 - squash)})`;
+    context.fillRect(flap.x, flap.y, width, height);
   }
+  context.restore();
 }
 
-// Draws only when something changes: during a transition or as the pointer moves.
+// Draws the whole board and says whether any flap is still moving.
+function drawSign(now) {
+  const context = prepareCanvas(sign);
+  let moving = false;
+
+  flaps.forEach((flap) => {
+    const state = flapState(flap, now);
+    moving ||= state.moving;
+
+    if (state.from === state.to) {
+      drawHalf(context, flap, state.from, true);
+      drawHalf(context, flap, state.from, false);
+    } else {
+      // Behind: the next letter's top and the old letter's bottom.
+      drawHalf(context, flap, state.to, true);
+      drawHalf(context, flap, state.from, false);
+      // In front: the flap falling from the top half to the bottom half.
+      if (state.turn < 0.5) {
+        drawHalf(context, flap, state.from, true, 1 - state.turn * 2);
+      } else {
+        drawHalf(context, flap, state.to, false, state.turn * 2 - 1);
+      }
+    }
+
+    context.fillStyle = colors.seam;
+    context.fillRect(flap.x, flap.y + tile.height / 2 - 0.75, tile.width, 1.5);
+  });
+  return moving;
+}
+
+// Draws only while flaps are moving.
 function requestDraw() {
   if (!frame) frame = requestAnimationFrame(animate);
 }
 
 function animate(now) {
   frame = null;
-  drawSign(now);
-  if (!prefersReducedMotion && now - morphStartedAt < 800) requestDraw();
+  if (drawSign(now)) requestDraw();
 }
 
-function trackPointer(event) {
+// Touching or hovering over a letter flips it again.
+let touched = null;
+
+function flipUnderPointer(event) {
   const box = sign.getBoundingClientRect();
-  pointer = [event.clientX - box.left, event.clientY - box.top];
-  requestDraw();
+  const x = event.clientX - box.left;
+  const y = event.clientY - box.top;
+  const flap = [...flaps.values()].find(
+    (f) => x >= f.x && x < f.x + tile.width && y >= f.y && y < f.y + tile.height,
+  );
+  if (flap && flap !== touched && !prefersReducedMotion) {
+    const letter = flap.letters.at(-1);
+    if (letter !== " " && !flapState(flap, performance.now()).moving) flipTo(flap, letter, 0);
+  }
+  touched = flap ?? null;
 }
 
-function clearPointer() {
-  pointer = null;
-  requestDraw();
-}
-
-sign.addEventListener("pointermove", trackPointer);
-sign.addEventListener("pointerdown", trackPointer);
-sign.addEventListener("pointerleave", clearPointer);
-sign.addEventListener("pointercancel", clearPointer);
+sign.addEventListener("pointermove", flipUnderPointer);
+sign.addEventListener("pointerdown", flipUnderPointer);
+sign.addEventListener("pointerleave", () => (touched = null));
 
 /* ---------- 4. Gameplay clips ---------- */
 
@@ -249,41 +314,102 @@ try {
   // Very old browsers without time zone support just don't show the time.
 }
 
-/* ---------- 6. Screenshot carousels ---------- */
+/* ---------- 6. Screenshot showcases (Dot) ---------- */
 
-$$(".car").forEach((carousel) => {
-  const track = carousel.querySelector(".track");
-  const indicators = [...carousel.querySelectorAll(".dots i")];
-  const count = indicators.length;
-  const gap = 12;
+// Each app's screenshots fade slowly from one to the next while on screen.
+// The progress bar's CSS animation is the timer: when it ends, the next one shows.
+$$(".car").forEach((car) => {
+  const track = car.querySelector(".track");
+  const slides = [...track.querySelectorAll("figure")];
+  const controls = car.querySelector(".ctl");
+  const name = track.getAttribute("aria-label");
 
-  const currentSlide = () => Math.round(track.scrollLeft / (track.clientWidth + gap)) || 0;
+  const bars = slides.map((slide, i) => {
+    const bar = document.createElement("button");
+    bar.type = "button";
+    bar.className = "bar";
+    bar.setAttribute("aria-label", `${name}: ${i + 1} of ${slides.length}`);
+    bar.append(document.createElement("i"));
+    bar.addEventListener("click", () => show(i));
+    return bar;
+  });
 
-  const updateIndicators = () => {
-    indicators.forEach((dot, index) => dot.classList.toggle("on", index === currentSlide()));
-  };
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "pause";
+  controls.replaceChildren(...bars, ...(prefersReducedMotion ? [] : [toggle]));
 
-  const move = (step) => {
-    const next = (currentSlide() + step + count) % count;
-    track.scrollTo({
-      left: next * (track.clientWidth + gap),
-      behavior: prefersReducedMotion ? "instant" : "smooth",
+  let current = 0;
+  let paused = false;
+  let visible = false;
+
+  function update() {
+    car.classList.toggle("playing", visible && !paused && !prefersReducedMotion);
+    toggle.textContent = paused ? "▶" : "❚❚";
+    toggle.setAttribute("aria-label", paused ? "Play slideshow" : "Pause slideshow");
+  }
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle("on", i === current);
+      slide.setAttribute("aria-hidden", i !== current);
     });
-  };
+    bars.forEach((bar, i) => bar.classList.toggle("on", i === current));
+  }
 
-  track.addEventListener("scroll", updateIndicators, { passive: true });
-  updateIndicators();
-
-  carousel.querySelectorAll("[data-step]").forEach((button) => {
-    button.addEventListener("click", () => move(Number(button.dataset.step)));
+  controls.addEventListener("animationend", () => show(current + 1));
+  toggle.addEventListener("click", () => {
+    paused = !paused;
+    update();
   });
 
+  // Swipe or use the arrow keys to move by hand.
+  let startX = null;
+  track.addEventListener("pointerdown", (event) => (startX = event.clientX));
+  track.addEventListener("pointerup", (event) => {
+    const moved = startX === null ? 0 : event.clientX - startX;
+    if (Math.abs(moved) > 40) show(current - Math.sign(moved));
+    startX = null;
+  });
   track.addEventListener("keydown", (event) => {
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault();
-    move(event.key === "ArrowRight" ? 1 : -1);
+    if (event.key === "ArrowRight") show(current + 1);
+    if (event.key === "ArrowLeft") show(current - 1);
   });
+
+  new IntersectionObserver(
+    ([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    },
+    { threshold: 0.5 },
+  ).observe(track);
+
+  show(0);
+  update();
 });
+
+// Each app fades and rises in step with the scroll, and back out again on the way up.
+const apps = $$(".app");
+let fadeFrame = null;
+
+function fadeApps() {
+  fadeFrame = null;
+  const distance = innerHeight * 0.45; // how far an app travels to become solid
+  apps.forEach((app) => {
+    const progress = (innerHeight - app.getBoundingClientRect().top) / distance;
+    app.style.setProperty("--shown", Math.min(1, Math.max(0, progress)).toFixed(3));
+  });
+}
+
+function requestFade() {
+  if (!fadeFrame) fadeFrame = requestAnimationFrame(fadeApps);
+}
+
+addEventListener("scroll", requestFade, { passive: true });
+addEventListener("resize", requestFade);
+addEventListener("hashchange", requestFade);
+requestFade();
 
 /* ---------- 7. Build steps ---------- */
 
@@ -320,77 +446,7 @@ function openStep(selected) {
 stepButtons.forEach((button) => button.addEventListener("click", () => openStep(button)));
 openStep(stepButtons[0]);
 
-/* ---------- 8. Bookshelf ---------- */
-
-const SPINE_COLORS = ["#5d4a3a", "#4d5348", "#44505a", "#6b4a3d", "#6a5a39"];
-const SPINE_WIDTHS = [12, 16, 20, 24];
-
-// A repeatable random number generator, so the shelves look the same on every visit.
-let seed = 11;
-function random() {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-}
-const pickOne = (list) => list[Math.floor(random() * list.length)];
-
-// An untitled, decorative spine.
-function makeSpine(extraClass) {
-  const spine = document.createElement("i");
-  spine.className = `fill ${extraClass}`.trim();
-  spine.setAttribute("aria-hidden", "true");
-  spine.style.setProperty("--w", `${pickOne(SPINE_WIDTHS)}px`);
-  spine.style.setProperty("--h", `${150 + Math.floor(random() * 65)}px`);
-  spine.style.setProperty("--c", pickOne(SPINE_COLORS));
-  return spine;
-}
-
-const makeSpines = (count, extraClass = "") =>
-  Array.from({ length: count }, () => makeSpine(extraClass));
-
-$$(".row").forEach((row) => {
-  const books = [...row.querySelectorAll(".vol")];
-  const isShortShelf = books.length <= 2;
-
-  row.prepend(...makeSpines(isShortShelf ? 4 : 1));
-  // Wide screens get extra spines between the titled books.
-  books.slice(0, -1).forEach((book) => {
-    book.after(...makeSpines(isShortShelf ? 9 : 5, "wide"));
-  });
-  // Enough to reach the end of the shelf at any screen width.
-  row.append(...makeSpines(isShortShelf ? 72 : 68));
-});
-
-const books = $$(".vol");
-
-function makeLibraryCard(book) {
-  const card = document.createElement("div");
-  card.className = "card";
-  card.setAttribute("role", "status");
-
-  const lines = [
-    ["b", book.textContent.trim()],
-    ["span", book.dataset.author],
-    ["span", `Shelf: ${book.dataset.shelf}`],
-  ];
-  lines.forEach(([tag, text]) => {
-    if (!text) return;
-    const line = document.createElement(tag);
-    line.textContent = text;
-    card.append(line);
-  });
-  return card;
-}
-
-books.forEach((book) => {
-  book.addEventListener("click", () => {
-    const open = book.getAttribute("aria-pressed") !== "true";
-    books.forEach((other) => other.setAttribute("aria-pressed", other === book && open));
-    $("#books .card")?.remove();
-    if (open) book.closest(".bay").append(makeLibraryCard(book));
-  });
-});
-
-/* ---------- 9. Photo viewer ---------- */
+/* ---------- 8. Photo viewer ---------- */
 
 const viewer = $(".zoom");
 const viewerImage = viewer.querySelector("img");
@@ -442,7 +498,7 @@ viewer.addEventListener("touchend", (event) => {
   showPhoto(photoIndex + (distance < 0 ? 1 : -1));
 });
 
-/* ---------- 10. Design notes ---------- */
+/* ---------- 9. Design notes ---------- */
 
 const studies = $$(".study");
 
@@ -456,13 +512,19 @@ $$("[data-study]").forEach((button) => {
 
 studies.forEach((panel) => {
   panel.addEventListener("click", (event) => {
-    // The Close button, or a tap on the dimmed area outside the panel.
-    const outside = event.target === panel && event.clientX < panel.getBoundingClientRect().left;
+    // The Close button, or a tap on the dimmed area around the modal.
+    const box = panel.getBoundingClientRect();
+    const outside =
+      event.target === panel &&
+      (event.clientX < box.left ||
+        event.clientX > box.right ||
+        event.clientY < box.top ||
+        event.clientY > box.bottom);
     if (outside || event.target.closest("[data-close]")) panel.close();
   });
 });
 
-/* ---------- 11. Tabs ---------- */
+/* ---------- 10. Tabs ---------- */
 
 // Shows the section that matches the address, for example #work.
 // An address like #dot-dotpad opens the Dot tab at that app's card.
@@ -486,7 +548,7 @@ function showTab(isFirstLoad) {
   document.title = currentTab === "home" ? homeTitle : `${label} - Ryan Bieker`;
 
   if (isFirstLoad || changed) {
-    setSign(!isFirstLoad);
+    setSign();
     scrollTo({ top: 0, behavior: "instant" });
   }
   if (appCard) appCard.scrollIntoView({ behavior: "instant" });
@@ -514,5 +576,177 @@ let lastWidth = innerWidth;
 addEventListener("resize", () => {
   if (innerWidth === lastWidth) return;
   lastWidth = innerWidth;
-  setSign(false);
+  setSign();
 });
+
+/* ---------- 11. Liquid tab bar ---------- */
+
+// The chosen tab slides over to the RB button and melts into it. The shapes are
+// drawn in an SVG behind the links: a blur plus a contrast filter makes nearby
+// shapes join with a stretchy neck.
+(function liquidTabs() {
+  const nav = $("body > nav");
+  const row = nav.querySelector("div");
+  const HEIGHT = 40;
+  const TOP = 8;
+  const GAP = 7;
+  const NS = "http://www.w3.org/2000/svg";
+
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.innerHTML = `
+    <defs>
+      <filter id="goo" x="-10%" y="-60%" width="120%" height="220%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="5" />
+        <feColorMatrix values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+      </filter>
+    </defs>
+    <g class="chips"></g>
+    <g class="liquid" filter="url(#goo)"></g>
+    <line class="divide" y1="${TOP + 11}" y2="${TOP + HEIGHT - 11}" />`;
+  row.prepend(svg);
+
+  const shape = (group) => {
+    const path = document.createElementNS(NS, "path");
+    svg.querySelector(group).append(path);
+    return path;
+  };
+
+  const tabs = [...row.querySelectorAll("a")].map((link) => ({
+    link,
+    chip: shape(".chips"),
+    blob: shape(".liquid"),
+    isHome: link.classList.contains("home"),
+    x: 0,
+    speed: 0,
+    target: 0,
+    width: 0,
+    fill: 0,
+    wobble: -1e4, // when it was last disturbed
+  }));
+  const home = tabs.find((tab) => tab.isHome);
+  nav.classList.add("liquid-on");
+
+  const isCurrent = (tab) => tab.link.getAttribute("aria-current") === "page";
+
+  // Works out where every pill belongs, with the chosen one joined to RB.
+  function layout() {
+    tabs.forEach((tab) => (tab.width = tab.isHome ? HEIGHT : tab.link.offsetWidth));
+    const current = tabs.find((tab) => isCurrent(tab) && !tab.isHome);
+    const order = [home, ...(current ? [current] : []), ...tabs.filter((t) => t !== home && t !== current)];
+    let x = 0;
+    order.forEach((tab) => {
+      const joined = tab === current;
+      if (x) x += joined ? -6 : GAP;
+      tab.target = x;
+      x += tab.width;
+    });
+    const start = (row.clientWidth - x) / 2;
+    tabs.forEach((tab) => (tab.target += start));
+  }
+
+  // A pill outline whose top and bottom ripple while "wave" is above zero.
+  function pill(x, width, height, wave, time) {
+    const radius = height / 2;
+    const middle = TOP + HEIGHT / 2;
+    const flat = Math.max(0, width - height);
+    const points = [];
+    // the ripple fades out toward the rounded ends, so the outline stays smooth
+    const ripple = (px, i) => wave * Math.sin(px / 9 + time / 60) * Math.sin((Math.PI * i) / 10);
+    for (let i = 0; i <= 10; i++) {
+      const px = x + radius + (flat * i) / 10;
+      points.push([px, middle - radius + ripple(px, i)]);
+    }
+    for (let i = 1; i < 20; i++) {
+      const angle = -Math.PI / 2 + (Math.PI * i) / 20;
+      points.push([x + radius + flat + Math.cos(angle) * radius, middle + Math.sin(angle) * radius]);
+    }
+    for (let i = 10; i >= 0; i--) {
+      const px = x + radius + (flat * i) / 10;
+      points.push([px, middle + radius - ripple(px + 20, i)]);
+    }
+    for (let i = 1; i < 20; i++) {
+      const angle = Math.PI / 2 + (Math.PI * i) / 20;
+      points.push([x + radius + Math.cos(angle) * radius, middle + Math.sin(angle) * radius]);
+    }
+    return `M${points.map(([px, py]) => `${px.toFixed(1)} ${py.toFixed(1)}`).join("L")}Z`;
+  }
+
+  let running = null;
+  let last = 0;
+
+  function draw(now) {
+    running = null;
+    const step = Math.min(2, (now - last) / 16.7 || 1);
+    last = now;
+    let busy = false;
+
+    tabs.forEach((tab) => {
+      const filled = tab.isHome || isCurrent(tab) ? 1 : 0;
+      if (prefersReducedMotion) {
+        tab.x = tab.target;
+        tab.fill = filled;
+      } else {
+        // a soft spring for the slide, an ease for the fill
+        tab.speed = (tab.speed + (tab.target - tab.x) * 0.06 * step) * Math.pow(0.74, step);
+        tab.x += tab.speed * step;
+        tab.fill += (filled - tab.fill) * Math.min(1, (filled ? 0.16 : 0.09) * step);
+      }
+
+      const age = now - tab.wobble;
+      const wave = age < 900 && !prefersReducedMotion ? 3.2 * Math.exp(-age / 260) : 0;
+      if (Math.abs(tab.target - tab.x) > 0.2 || Math.abs(tab.speed) > 0.2) busy = true;
+      if (Math.abs(filled - tab.fill) > 0.01 || wave) busy = true;
+
+      tab.link.style.transform = `translateX(${tab.x.toFixed(2)}px)`;
+      tab.link.classList.toggle("filled", tab.fill > 0.25);
+      tab.chip.setAttribute("d", pill(tab.x + 1, tab.width - 2, HEIGHT - 2, wave, now));
+      tab.chip.style.opacity = 1 - tab.fill;
+      tab.blob.setAttribute(
+        "d",
+        tab.fill > 0.02 ? pill(tab.x, tab.width, HEIGHT * tab.fill, wave, now) : "",
+      );
+    });
+
+    const current = tabs.find((tab) => isCurrent(tab) && !tab.isHome);
+    const divide = svg.querySelector(".divide");
+    const joined = current && Math.abs(current.x - (home.x + HEIGHT - 6)) < 3;
+    divide.style.opacity = joined ? 1 : 0;
+    if (current) {
+      divide.setAttribute("x1", home.x + HEIGHT - 3);
+      divide.setAttribute("x2", home.x + HEIGHT - 3);
+    }
+
+    if (busy) requestDraw();
+  }
+
+  function requestDraw() {
+    if (!running) running = requestAnimationFrame(draw);
+  }
+
+  function refresh(snap) {
+    layout();
+    if (snap) tabs.forEach((tab) => ((tab.x = tab.target), (tab.speed = 0)));
+    requestDraw();
+  }
+
+  tabs.forEach((tab) => {
+    const disturb = () => {
+      tab.wobble = performance.now();
+      requestDraw();
+    };
+    tab.link.addEventListener("pointerenter", disturb);
+    tab.link.addEventListener("pointerdown", disturb);
+    tab.link.addEventListener("focus", disturb);
+  });
+
+  new MutationObserver(() => {
+    const now = performance.now();
+    tabs.filter(isCurrent).forEach((tab) => (tab.wobble = now + 120));
+    refresh(false);
+  }).observe(row, { subtree: true, attributeFilter: ["aria-current"] });
+
+  addEventListener("resize", () => refresh(true));
+  document.fonts?.ready.then(() => refresh(true));
+  refresh(true);
+})();

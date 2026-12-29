@@ -17,13 +17,11 @@ A single page with a dot-matrix look, drawing on vintage and streetwear design. 
 | **Dot** | The story behind the Dot apps and how each one gets built |
 | **Portfolio** | Games and software projects, with gameplay clips |
 | **Play** | Clips and images from game experiments |
-| **Books** | A library shelf of what I've read and am reading |
 
 ### Details worth a look
 
 - A header sign whose dots rearrange to spell the current tab
 - A photo viewer with arrow buttons, arrow keys and swipe
-- Books that open a library card when tapped
 - A live Austin clock
 - Reduced-motion support: animations calm down and clips wait for you to press play
 
@@ -66,14 +64,6 @@ Everything below is edited in `index.html`.
 ```html
 <button type="button">
   <img src="media/wall/name.jpg" width="900" height="675" loading="lazy" alt="What the photo shows" />
-</button>
-```
-
-**Books:** add this to a shelf, inside its `<div class="row">`. Colors are `c-gold`, `c-rust`, `c-sage`, `c-denim` and `c-bone`.
-
-```html
-<button type="button" class="vol c-sage" aria-pressed="false" data-author="Author" data-shelf="Fiction">
-  <span>Book title</span>
 </button>
 ```
 

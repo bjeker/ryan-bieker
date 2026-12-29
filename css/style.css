@@ -3,13 +3,13 @@
   font-family: "Doto";
   font-weight: 700;
   font-display: swap;
-  src: url(../fonts/doto-latin-700-normal.woff2) format("woff2");
+  src: url(../fonts/doto-round-700.woff2) format("woff2");
 }
 @font-face {
   font-family: "Doto";
   font-weight: 900;
   font-display: swap;
-  src: url(../fonts/doto-latin-900-normal.woff2) format("woff2");
+  src: url(../fonts/doto-round-900.woff2) format("woff2");
 }
 @font-face {
   font-family: "Libre Franklin";
@@ -210,24 +210,17 @@ nav a[aria-current="page"] {
 }
 
 /* ========== Play ========== */
-.play figcaption span {
-  display: block;
-  font: 400 0.9rem var(--body);
-  color: var(--fade);
-}
 
 /* Small text uses the body font instead of the dot font. */
 nav a,
 .btn,
 .loc,
-.screens a,
 .track figcaption,
 .role h4,
 .role .when,
 .time .when,
 .steps button,
 .steps li::before,
-.play figcaption,
 footer {
   font-family: var(--body) !important;
 }
@@ -247,16 +240,11 @@ nav a {
 .loc time {
   font-weight: 700;
 }
-.screens a {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
 .track figcaption {
   font-weight: 500;
 }
 .role h4,
-.steps button,
-.play figcaption {
+.steps button {
   font-weight: 700;
 }
 .role .when,
@@ -295,95 +283,8 @@ body .track img {
 .links .btn {
   padding: 10px 16px;
 }
-.play {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
-  align-items: start;
-}
-.play video,
-.play img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 4px;
-  background: #000;
-}
-.play figcaption a {
-  font: 400 0.95rem var(--body);
-}
 
 /* ========== Portfolio cards ========== */
-.work {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 18px;
-}
-.work .item {
-  grid-column: span 6;
-  display: flex !important;
-  flex-direction: column;
-  gap: 0;
-  margin: 0;
-  padding: 0 !important;
-  overflow: hidden;
-  background: #171512;
-  border: 1px solid #4a4337;
-  border-radius: 12px;
-}
-.work .shot {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  background: #100f0d;
-  border-bottom: 3px solid var(--c);
-}
-.work .txt {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  padding: 18px;
-}
-.work h3 {
-  font-size: 1.7rem !important;
-  margin-bottom: 10px;
-}
-.work p {
-  margin: 0 0 10px;
-}
-.work .go {
-  margin-top: auto;
-  align-self: flex-start;
-  font-weight: 700;
-  padding: 10px 16px;
-  border: 2px solid var(--c);
-  border-radius: 4px;
-  text-decoration: none;
-}
-@media (min-width: 700px) {
-  .work .game {
-    grid-column: span 3;
-  }
-  .work .code {
-    grid-column: span 2;
-  }
-  .work .code h3 {
-    font-size: 1.35rem !important;
-  }
-}
-.work .iconbox {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #100f0d radial-gradient(#3a342b 22%, transparent 26%) center/12px 12px;
-}
-.iconbox img {
-  width: 40%;
-  height: auto;
-  aspect-ratio: 1;
-  border-radius: 16px;
-  box-shadow: 0 0 0 6px #100f0d;
-}
 
 .loc {
   display: flex;
@@ -410,10 +311,6 @@ body .track img {
 
 .spot {
   margin: 0 0 24px;
-  padding: 20px 16px;
-  border: 2px solid var(--gold);
-  border-radius: 14px;
-  background: #171512;
 }
 .spot h2 {
   font-size: clamp(2.2rem, 11vw, 3.4rem);
@@ -421,33 +318,6 @@ body .track img {
 }
 .spot p {
   margin: 8px 0 14px;
-}
-.screens {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 8px;
-  margin-bottom: 16px;
-}
-@media (min-width: 700px) {
-  .screens {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.screens a {
-  text-decoration: none;
-  font: 900 clamp(0.75rem, 3.4vw, 1.1rem) var(--dot);
-  text-align: center;
-}
-.screens img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3/4;
-  object-fit: cover;
-  object-position: top;
-  margin-bottom: 8px;
-  border-radius: 10px;
-  border: 2px solid #4a4337;
 }
 
 /* ========== Home: featured game, highlights and now ========== */
@@ -889,141 +759,9 @@ body .track img {
   }
 }
 
-.item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 8px 32px;
-  padding: 26px 0;
-  border-top: 1px solid #4a4337;
-}
-.item h3 {
-  font-size: clamp(1.6rem, 5vw, 2.1rem);
-  color: var(--c);
-}
-.item p {
-  margin: 0 0 8px;
-}
-.item .with {
-  color: var(--fade);
-  font-size: 0.95rem;
-}
-@media (max-width: 640px) {
-  .item {
-    grid-template-columns: 1fr;
-  }
-}
 
-.play {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-.play figure {
-  margin: 0;
-  background: #151311;
-  border: 1px solid #4a4337;
-  padding: 12px;
-  border-radius: 6px;
-}
-.play figcaption {
-  font: 900 1.05rem var(--dot);
-  margin-top: 10px;
-}
 
-/* ========== Dot: apps and screenshot carousels ========== */
-.car {
-  min-width: 0;
-}
-.track {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-  gap: 12px;
-  border-radius: 12px;
-}
-.track::-webkit-scrollbar {
-  display: none;
-}
-.track figure {
-  margin: 0;
-  flex: 0 0 100%;
-  min-width: 0;
-  scroll-snap-align: center;
-  text-align: center;
-}
-.track img {
-  display: block;
-  width: 100%;
-  max-width: 280px;
-  height: auto;
-  margin: 0 auto;
-  border: 3px solid #4a4337;
-  border-radius: 20px;
-}
-.track figcaption {
-  font: 900 0.95rem var(--dot);
-  color: var(--fade);
-  margin-top: 8px;
-}
-.ctl {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  margin-top: 8px;
-}
-.ctl button {
-  width: 44px;
-  height: 44px;
-  font: 900 1.6rem var(--dot);
-  color: var(--bone);
-  background: none;
-  border: 2px solid #6d6046;
-  border-radius: 50%;
-  cursor: pointer;
-}
-.dots {
-  display: flex;
-  gap: 8px;
-}
-.dots i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #4a4337;
-}
-.dots i.on {
-  background: var(--gold);
-}
-.app {
-  min-width: 0;
-}
-.apps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-}
-/* Four apps: two by two on wider screens. */
-@media (min-width: 700px) {
-  .apps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .app .car {
-    width: 100%;
-    max-width: 300px;
-    align-self: center;
-  }
-}
-.app {
-  background: #151311;
-  border: 1px solid #4a4337;
-  border-radius: 14px;
-  padding: 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+/* ========== Dot: apps ========== */
 .id {
   display: flex;
   align-items: center;
@@ -1033,162 +771,10 @@ body .track img {
   width: 48px;
   height: 48px;
 }
-.app h3 {
-  color: var(--rust);
-}
-.app p {
-  margin: 0;
-}
 .go {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 18px;
-  margin-top: auto;
-}
-
-/* ========== Books: library ========== */
-
-.case {
-  background: #1a1612;
-  border: 10px solid #5a4330;
-  border-top-width: 18px;
-  border-radius: 14px 14px 4px 4px;
-  box-shadow:
-    0 0 0 2px #7a5c40,
-    0 14px 30px rgba(0, 0, 0, 0.5);
-  width: 100%;
-  box-sizing: border-box;
-}
-.bay {
-  border-bottom: 2px solid #7a5c40;
-}
-.bay:last-of-type {
-  border-bottom: 0;
-}
-.row {
-  display: flex;
-  align-items: flex-end;
-  gap: 3px;
-  height: 258px;
-  padding: 0 6px;
-  overflow: hidden;
-  background: linear-gradient(#100d0b, #211b15);
-}
-.row .fill {
-  flex: 0 0 var(--w);
-  height: var(--h);
-  background: linear-gradient(var(--c) 0 100%);
-  border-radius: 2px 2px 0 0;
-  box-shadow:
-    inset 0 18px 0 -12px rgba(221, 210, 188, 0.35),
-    inset 0 -26px 0 -20px rgba(221, 210, 188, 0.35),
-    inset -3px 0 0 rgba(0, 0, 0, 0.3);
-}
-.row .vol {
-  all: unset;
-  box-sizing: border-box;
-  flex: 0 0 50px;
-  height: var(--h, 220px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  border-radius: 4px 4px 0 0;
-  color: #211e1a;
-  background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.28), transparent 22% 76%, rgba(0, 0, 0, 0.34)),
-    repeating-linear-gradient(
-      transparent 0 12px,
-      rgba(33, 30, 26, 0.55) 12px 15px,
-      transparent 15px 19px,
-      rgba(33, 30, 26, 0.55) 19px 20px,
-      transparent 20px 400px
-    ),
-    var(--c);
-  transition: transform 0.2s;
-}
-.row .vol span {
-  writing-mode: vertical-rl;
-  font: 700 0.8rem/1.2 var(--body);
-  text-align: center;
-  max-height: calc(100% - 46px);
-  margin-top: 18px;
-}
-.row .vol[aria-pressed="true"] {
-  transform: translateY(-14px);
-}
-.row .vol:focus-visible {
-  outline: 2px dashed var(--bone);
-  outline-offset: 2px;
-}
-.plate {
-  margin: 0;
-  max-width: none;
-  padding: 9px 8px 11px;
-  text-align: center;
-  background: linear-gradient(#6b5038, #4b3727);
-  border-top: 3px solid #8a6a4a;
-}
-.plate span {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--ink);
-  font: 700 0.85rem/1.3 var(--body);
-  padding: 3px 14px;
-  border-radius: 2px;
-  box-shadow: inset 0 0 0 1px rgba(33, 30, 26, 0.45);
-}
-.row .wide {
-  display: none;
-}
-@media (min-width: 700px) {
-  .row .wide {
-    display: block;
-  }
-}
-.card {
-  margin: 0;
-  max-width: none;
-  padding: 16px 18px 30px;
-  position: relative;
-  background: repeating-linear-gradient(var(--bone) 0 27px, #b9ad93 27px 28px);
-  color: var(--ink);
-  line-height: 28px;
-}
-.card::after {
-  content: "";
-  position: absolute;
-  bottom: 8px;
-  left: 50%;
-  margin-left: -7px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #1a1612;
-}
-.card b {
-  display: block;
-  font-size: 1.1rem;
-}
-.card span {
-  display: block;
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-#mail {
-  font-size: 1.1rem;
-  overflow-wrap: anywhere;
-}
-footer {
-  font: 900 1rem var(--dot);
-  color: var(--fade);
-  padding: 28px 0 40px;
-  border-top: 3px dotted #5a5142;
 }
 
 /* ========== Accent colors, set per element ========== */
@@ -1206,38 +792,6 @@ footer {
 }
 .c-bone {
   --c: var(--bone);
-}
-
-/* ========== Books: height of each titled spine ========== */
-.bay:nth-child(1) .vol:nth-of-type(1) {
-  --h: 218px;
-}
-.bay:nth-child(1) .vol:nth-of-type(2) {
-  --h: 212px;
-}
-.bay:nth-child(1) .vol:nth-of-type(3) {
-  --h: 220px;
-}
-.bay:nth-child(1) .vol:nth-of-type(4) {
-  --h: 228px;
-}
-.bay:nth-child(2) .vol:nth-of-type(1) {
-  --h: 235px;
-}
-.bay:nth-child(2) .vol:nth-of-type(2) {
-  --h: 212px;
-}
-.bay:nth-child(2) .vol:nth-of-type(3) {
-  --h: 217px;
-}
-.bay:nth-child(2) .vol:nth-of-type(4) {
-  --h: 221px;
-}
-.bay:nth-child(3) .vol:nth-of-type(1) {
-  --h: 223px;
-}
-.bay:nth-child(3) .vol:nth-of-type(2) {
-  --h: 218px;
 }
 
 /* ========== Small helpers ========== */
@@ -1258,18 +812,33 @@ footer {
 }
 
 .study {
-  width: min(680px, 100%);
-  max-width: 100%;
-  height: 100%;
-  max-height: 100%;
+  width: min(680px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 48px);
   box-sizing: border-box;
-  margin: 0 0 0 auto;
-  padding: 0 22px 48px;
-  border: 0;
-  border-left: 1px solid #4a4337;
+  margin: auto;
+  padding: 0 22px 32px;
+  border: 1px solid #4a4337;
+  border-radius: 24px;
   background: var(--ink);
   color: var(--bone);
   overscroll-behavior: contain;
+}
+
+.study[open] {
+  animation: modal-in 0.35s ease-out;
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+}
+
+/* the page behind stays still while a modal is open */
+body:has(.study[open]) {
+  overflow: hidden;
 }
 
 .study::backdrop {
@@ -1370,17 +939,8 @@ footer {
   cursor: pointer;
 }
 
-/* ========== Home: Dot app tiles ========== */
 
-.screens a {
-  display: block;
-}
 
-.screens small {
-  display: block;
-  color: var(--fade);
-  font: 500 0.8rem var(--body);
-}
 
 /* ========== Home: bouncing dot beside "Meet Dot" ========== */
 
@@ -1487,9 +1047,6 @@ footer {
 }
 
 @media (max-width: 700px) {
-  .screens img {
-    aspect-ratio: 1;
-  }
 
   .care dl {
     display: grid;
@@ -1514,5 +1071,958 @@ footer {
     margin-bottom: 16px;
     background: none;
     cursor: pointer;
+  }
+}
+
+/* ========== Home: Dot apps bento grid ========== */
+
+.bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "cast cast"
+    "budget pad"
+    "player player";
+  grid-auto-rows: 250px;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.tile {
+  --tile: var(--wash);
+  --text: var(--bone);
+  --name: var(--gold);
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--tile);
+  color: var(--text);
+  padding: 18px 16px;
+  text-decoration: none;
+}
+
+.tile:hover {
+  color: var(--text);
+}
+
+.tile span {
+  display: block;
+}
+
+.tile b {
+  display: block;
+  color: var(--name);
+  font: 900 clamp(1.25rem, 5.6vw, 1.9rem) / 1.1 var(--dot);
+}
+
+.tile small {
+  display: block;
+  margin-top: 6px;
+  font: 500 0.92rem/1.35 var(--body);
+  text-wrap: balance;
+}
+
+/* the screenshot runs off the bottom edge of its tile */
+.tile img {
+  position: absolute;
+  display: block;
+  height: auto;
+  border: 3px solid #4a4337;
+  border-radius: 18px;
+}
+
+.cast {
+  grid-area: cast;
+}
+
+.budget {
+  grid-area: budget;
+  --tile: var(--bone);
+  --text: var(--ink);
+  --name: var(--ink);
+}
+
+.pad {
+  grid-area: pad;
+  --name: var(--sage);
+}
+
+.player {
+  grid-area: player;
+  --tile: #3a2b24;
+  --name: var(--rust);
+}
+
+/* wide tiles: words on the left, screenshot on the right */
+.cast span,
+.player span {
+  width: 48%;
+}
+
+.cast img,
+.player img {
+  right: 16px;
+  top: 20px;
+  width: 44%;
+}
+
+/* narrow tiles: words on top, screenshot underneath */
+.budget img,
+.pad img {
+  left: 12px;
+  top: 108px;
+  width: calc(100% - 24px);
+}
+
+@media (min-width: 700px) {
+  .bento {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas:
+      "cast cast budget budget"
+      "cast cast pad player";
+    grid-auto-rows: 270px;
+  }
+
+  .tile b {
+    font-size: 1.7rem;
+  }
+
+  .cast span {
+    width: auto;
+    text-align: center;
+  }
+
+  .cast b {
+    font-size: 2.8rem;
+  }
+
+  .cast img {
+    left: 22%;
+    right: auto;
+    top: 112px;
+    width: 56%;
+  }
+
+  .budget span {
+    width: 48%;
+  }
+
+  .budget img {
+    left: auto;
+    right: 18px;
+    top: 20px;
+    width: 42%;
+  }
+
+  .player span {
+    width: auto;
+  }
+
+  .pad img,
+  .player img {
+    left: 16px;
+    right: auto;
+    top: 108px;
+    width: calc(100% - 32px);
+  }
+}
+
+/* ========== Tab bar: a dark pill with a round home button ========== */
+
+body > nav {
+  top: 10px;
+  width: min(480px, calc(100% - 20px));
+  margin: 10px auto 0;
+  border: 2px solid var(--bone);
+  border-radius: 999px;
+  background: #151311;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+body > nav div {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: 4px 8px 4px 4px;
+}
+
+body > nav a {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 999px;
+  font: 500 0.95rem var(--body) !important;
+  color: var(--bone);
+  white-space: nowrap;
+}
+
+body > nav a:hover {
+  color: var(--gold);
+}
+
+body > nav a[aria-current="page"] {
+  background: #3a342c;
+  color: var(--gold);
+}
+
+body > nav .home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 38px;
+  box-sizing: border-box;
+  background: var(--bone);
+  color: var(--ink);
+}
+
+body > nav .home {
+  width: 38px;
+  flex: none;
+  padding: 0;
+  font: 900 1rem var(--dot) !important;
+}
+
+body > nav .home[aria-current="page"] {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+body > nav .home:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 370px) {
+  body > nav a {
+    padding: 8px 7px;
+  }
+}
+
+/* ========== Dot: app showcases ========== */
+
+.apps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 72px;
+  margin: 32px 0;
+}
+
+.app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  --stage: var(--wash);
+  --name: var(--gold);
+}
+
+#dot-dotbudget {
+  --stage: var(--bone);
+  --name: var(--bone);
+}
+
+#dot-dotpad {
+  --name: var(--sage);
+}
+
+#dot-dotplayer {
+  --stage: #3a2b24;
+  --name: var(--rust);
+}
+
+.app h3 {
+  color: var(--name);
+  font-size: clamp(2rem, 9vw, 3rem);
+}
+
+.app p {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.car {
+  min-width: 0;
+  padding: 24px 16px 10px;
+  border-radius: 28px;
+  background: var(--stage);
+}
+
+.track {
+  touch-action: pan-y;
+}
+
+.track figure {
+  margin: 0;
+  text-align: center;
+}
+
+.track img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 0 auto;
+  border: 3px solid #4a4337;
+  border-radius: 24px;
+  -webkit-user-drag: none;
+}
+
+.track figcaption {
+  margin-top: 14px;
+  color: var(--bone);
+  font: 500 0.95rem var(--body);
+}
+
+#dot-dotbudget .track figcaption {
+  color: var(--ink);
+}
+
+/* with the script, the slides stack and fade into one another */
+.tabbed .track {
+  display: grid;
+  overflow: hidden;
+}
+
+.tabbed .track figure {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.97);
+  transition:
+    opacity 1.4s ease,
+    transform 6s ease-out;
+}
+
+.tabbed .track figure.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ctl {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ctl button {
+  min-width: 32px;
+  height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.bar i {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  width: 24px;
+  height: 8px;
+  border-radius: 99px;
+  background: #7d7361;
+  transition: width 0.4s;
+}
+
+.bar.on i {
+  width: 52px;
+}
+
+.bar.on i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+}
+
+#dot-dotbudget .bar.on i::after {
+  background: var(--ink);
+}
+
+.car.playing .bar.on i::after,
+.car:not(.playing) .bar.on i::after {
+  animation: bar-fill 6s linear forwards;
+}
+
+.car:not(.playing) .bar.on i::after {
+  animation-play-state: paused;
+}
+
+@keyframes bar-fill {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.ctl .pause {
+  margin-left: 10px;
+  color: var(--bone);
+  font: 700 0.85rem var(--body);
+}
+
+#dot-dotbudget .pause {
+  color: var(--ink);
+}
+
+@media (min-width: 700px) {
+  .app {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "stage name"
+      "stage about"
+      "stage links";
+    grid-template-rows: 1fr auto 1fr;
+    column-gap: 40px;
+  }
+
+  .app:nth-child(even) {
+    grid-template-areas:
+      "name stage"
+      "about stage"
+      "links stage";
+  }
+
+  .app .car {
+    grid-area: stage;
+  }
+
+  .app .id {
+    grid-area: name;
+    align-self: end;
+  }
+
+  .app p {
+    grid-area: about;
+  }
+
+  .app .go {
+    grid-area: links;
+    align-self: start;
+  }
+}
+
+/* --shown runs from 0 to 1 with the scroll position */
+@media (prefers-reduced-motion: no-preference) {
+  .tabbed .app > * {
+    opacity: var(--shown, 1);
+    translate: 0 calc((1 - var(--shown, 1)) * 48px);
+  }
+}
+
+/* without motion there is no timer, so the current bar is simply filled */
+@media (prefers-reduced-motion: reduce) {
+  .car .bar.on i::after {
+    animation: none !important;
+  }
+
+  .tabbed .track figure {
+    transition: none;
+    transform: none;
+  }
+
+  .study[open] {
+    animation: none;
+  }
+}
+
+/* ========== Dot: the two pill buttons under each app ========== */
+
+.app .go {
+  flex-wrap: nowrap;
+  gap: 10px;
+}
+
+/* "Design notes" is outlined, "Open" is filled with the app's own color */
+.app .go > * {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0 10px;
+  border: 2px solid var(--name);
+  border-radius: 999px;
+  font: 700 0.98rem var(--body) !important;
+  text-align: center;
+  text-decoration: none;
+}
+
+.app .go .notes {
+  background: none;
+  color: var(--name);
+}
+
+.app .go a {
+  background: var(--name);
+  color: var(--ink);
+}
+
+.app .go > *:hover {
+  border-color: var(--bone);
+}
+
+.app .go a:hover {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+/* Dotbudget is already bone colored, so it turns gold on hover instead */
+#dot-dotbudget .go > *:hover {
+  border-color: var(--gold);
+}
+
+#dot-dotbudget .go .notes:hover {
+  color: var(--gold);
+}
+
+#dot-dotbudget .go a:hover {
+  background: var(--gold);
+}
+
+/* ========== Every button is a pill, like the ones on the Dot tab ========== */
+
+.btn {
+  border-radius: 999px;
+  text-align: center;
+}
+
+/* One pill everywhere: same size, border and type */
+.btn,
+.study-bar button {
+  min-height: 48px;
+  box-sizing: border-box;
+  border-width: 2px;
+  font: 700 0.98rem var(--body) !important;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.btn.wide-link {
+  display: flex;
+}
+
+/*
+ * One hover everywhere: outlined pills light up in bone and filled pills turn bone.
+ * A pill that is already bone turns gold.
+ */
+@media (hover: hover) {
+  .btn:not(.main, .notes):hover,
+  .study-bar button:hover,
+  #dot-dotbudget .go .notes:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .btn.main:hover {
+    border-color: var(--bone);
+    background: var(--bone);
+    color: var(--ink);
+  }
+
+  .app .go .notes:hover {
+    border-color: var(--bone);
+    color: var(--bone);
+  }
+}
+
+/* ========== Tab bar: liquid pills ========== */
+
+/* js/main.js draws the shapes; without it the plain pill bar above still works */
+body > nav.liquid-on {
+  width: min(560px, calc(100% - 8px));
+  margin-top: 6px;
+  top: 6px;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+body > nav.liquid-on div {
+  display: block;
+  position: relative;
+  height: 56px;
+  padding: 0;
+}
+
+body > nav.liquid-on svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.4));
+}
+
+body > nav.liquid-on .chips path {
+  fill: #151311;
+  stroke: var(--bone);
+  stroke-width: 2;
+}
+
+body > nav.liquid-on .liquid path {
+  fill: var(--bone);
+}
+
+body > nav.liquid-on .divide {
+  stroke: #8b8069;
+  stroke-width: 1.5;
+  transition: opacity 0.2s;
+}
+
+body > nav.liquid-on a,
+body > nav.liquid-on a[aria-current="page"],
+body > nav.liquid-on .home {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  background: none;
+  color: var(--bone);
+}
+
+body > nav.liquid-on .home {
+  width: 40px;
+  padding: 0;
+}
+
+body > nav.liquid-on a.filled {
+  color: var(--ink);
+  z-index: 1;
+}
+
+@media (max-width: 370px) {
+  body > nav.liquid-on a:not(.home) {
+    padding: 0 9px;
+  }
+}
+
+/* ========== Play: a bento grid of clips ========== */
+
+.play {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "y2k y2k"
+    "bleak bleak"
+    "bowling puzzle"
+    "zero zero";
+  grid-template-rows: 280px 210px 180px 190px;
+  gap: 8px;
+}
+
+.clip {
+  position: relative;
+  overflow: hidden;
+  margin: 0;
+  border-radius: 22px;
+  background: var(--wash);
+}
+
+.clip video,
+.clip img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* the name sits in a small chip over the clip */
+.clip figcaption {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+  box-sizing: border-box;
+  padding: 6px 12px;
+  border-radius: 16px;
+  background: rgba(21, 19, 17, 0.82);
+  color: var(--bone);
+  font: 700 0.85rem/1.3 var(--body);
+  backdrop-filter: blur(8px);
+}
+
+.clip .playnow {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding-inline: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* with a mouse, the button waits for hover or keyboard focus */
+@media (hover: hover) {
+  .clip .playnow {
+    top: 50%;
+    right: auto;
+    left: 50%;
+    translate: -50% -50%;
+    opacity: 0;
+    transition:
+      opacity 0.25s,
+      scale 0.25s;
+    scale: 0.9;
+  }
+
+  .clip:hover .playnow,
+  .clip:focus-within .playnow {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.y2k {
+  grid-area: y2k;
+}
+
+.bleak {
+  grid-area: bleak;
+}
+
+.bowling {
+  grid-area: bowling;
+}
+
+.puzzle {
+  grid-area: puzzle;
+}
+
+.zero {
+  grid-area: zero;
+}
+
+@media (min-width: 700px) {
+  .play {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "y2k y2k y2k y2k bleak bleak"
+      "y2k y2k y2k y2k bowling bowling"
+      "puzzle puzzle puzzle zero zero zero";
+    grid-template-rows: 220px 220px 260px;
+    gap: 10px;
+  }
+}
+
+/* ========== Portfolio: large game features, then a list of code ========== */
+
+.work h3 {
+  margin: 8px 0 14px;
+  color: var(--bone);
+  font-size: 1.6rem;
+}
+
+.game {
+  overflow: hidden;
+  margin-bottom: 14px;
+  border-radius: 26px;
+  background: var(--wash);
+}
+
+.game video {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.game .about-it {
+  padding: 18px;
+}
+
+.game h4 {
+  margin: 0 0 8px;
+  color: var(--c);
+  font: 900 clamp(1.9rem, 8vw, 2.6rem) / 1.1 var(--dot);
+}
+
+.game p {
+  margin: 0 0 12px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 4px 11px;
+  border: 1px solid #5a5142;
+  border-radius: 999px;
+  color: var(--fade);
+  font-size: 0.82rem;
+}
+
+.game .btn {
+  width: 100%;
+}
+
+.repos {
+  margin-top: 0;
+  border-radius: 26px;
+  background: var(--wash);
+}
+
+.repo {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 12px 14px;
+  align-items: start;
+  padding: 18px;
+}
+
+.repo + .repo {
+  border-top: 1px solid #4a4337;
+}
+
+.repo img {
+  width: 56px;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 7px;
+  border-radius: 14px;
+  background: var(--bone);
+  object-fit: contain;
+}
+
+.repo h4 {
+  margin: 0 0 4px;
+  color: var(--c);
+  font: 900 1.3rem/1.2 var(--dot);
+}
+
+.repo p {
+  margin: 0;
+}
+
+.repo .with {
+  margin-top: 6px;
+  color: var(--fade);
+  font-size: 0.85rem;
+}
+
+.repo .btn {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 700px) {
+  /* the two games alternate sides */
+  .game {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    align-items: center;
+  }
+
+  .game video {
+    height: 100%;
+    min-height: 340px;
+  }
+
+  .game.c-denim video {
+    order: 2;
+  }
+
+  .game .about-it {
+    padding: 28px;
+  }
+
+  .game .btn {
+    width: auto;
+    padding-inline: 34px;
+  }
+
+  .repo {
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .repo .btn {
+    grid-column: auto;
+  }
+}
+
+/* ========== Hold the header board's space so nothing jumps while the page loads ========== */
+
+@media (scripting: enabled) {
+  #name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  /* two rows of nine flaps; js/main.js then sets the exact height */
+  #sign {
+    display: block;
+    height: calc((100vw - 72px) * 0.311 + 4px);
+  }
+
+  @media (min-width: 660px) {
+    #sign {
+      height: calc((min(100vw, 960px) - 100px) * 0.1273);
+    }
+  }
+}
+
+/*
+ * ========== Heading scale ==========
+ * Every dot-matrix heading uses the rounded-dot font at one of two sizes.
+ * Section headings are gold; card titles keep their accent color.
+ */
+main section h2,
+.tabbed section.on h2,
+.spot h2,
+.hm h3,
+#contact h2,
+.sub,
+.sub.spaced,
+.work > h3,
+.study-bar h2,
+.app h3 {
+  font: 900 clamp(2rem, 8.5vw, 2.5rem) / 1.1 var(--dot);
+}
+
+.spot h2,
+.hm h3,
+#contact h2,
+.sub,
+.sub.spaced,
+.work > h3,
+.study-bar h2 {
+  color: var(--gold);
+}
+
+.tile b,
+.feat h4,
+.care h3,
+.time h3,
+.game h4,
+.repo h4,
+.study h3 {
+  font: 900 1.5rem / 1.2 var(--dot);
+}
+
+@media (max-width: 420px) {
+  .tile b {
+    font-size: 1.3rem;
   }
 }
